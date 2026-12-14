@@ -12,6 +12,9 @@ const tests=[
  ["duplicate options",x=>x.nodes[0].exercise.options[1]=" "+x.nodes[0].exercise.options[0]],
  ["extra field with delimiter",x=>{delete x.nodes[0].constraint; delete x.nodes[0].contrast;x.nodes[0]["constraint,contrast"]="bad"}],
  ["quotation without source",x=>{const c=x.cases.find(c=>c.origin==="attributed-quotation");c.refs=[]}],
+ ["annotation outside sentence",x=>x.cases[0].annotations[0].end=9999],
+ ["unknown annotation node",x=>x.cases[0].annotations[0].node="unknown"],
+ ["parent cycle",x=>{x.nodes.find(n=>n.id==="syn-word-classes").parent="syn-pronoun-role"}],
  ["unknown root field",x=>x.privateNotes="private"],
  ["unknown case field",x=>x.cases[0].author="someone"],
  ["private visibility",x=>x.cases[0].visibility="private"],
@@ -31,4 +34,9 @@ const expanded=structuredClone(data);
 
 expanded.domains.push({id:'future-domain',title:'新增领域',en:'Additional domain',description:'用于验证增量扩展'});
 validate(expanded);
+const sample=data.cases.find(c=>c.id==='case-word-classes');
+const expected=[['Wow','感叹词'],['The','限定词'],['beautiful','形容词'],['girl','名词'],['runs','动词'],['quickly','副词'],['in','介词'],['and','连词'],['She','代词'],['is','动词'],['so','副词'],['happy','形容词']];
+for(const [word,label] of expected){if(!sample.annotations.some(a=>sample.sentence.slice(a.start,a.end)===word&&a.label===label))throw Error('Incorrect word class: '+word)}
+if(new Set(sample.annotations.map(a=>a.label)).size!==9)throw Error('The sentence group must cover nine word classes');
+for(const c of data.cases){if(!c.structure.length)throw Error('Missing sentence structure: '+c.id)}
 console.log(JSON.stringify(testValidator(validate,data),null,2));
