@@ -62,19 +62,48 @@ try{
   const click=async selector=>{assert(await evaluate('Boolean(document.querySelector('+JSON.stringify(selector)+'))'),'missing '+selector);await evaluate('document.querySelector('+JSON.stringify(selector)+').click()')};
   await send('Network.enable');await send('Runtime.enable');await send('Page.enable');
   await send('Page.navigate',{url:base});
-  await heading('看清一句话');
+  await heading('从一句话读懂');
   assert.deepEqual(await evaluate("[...document.querySelectorAll('nav a')].map(a=>a.textContent)"),['首页','句子','知识点','习题']);
   await click('nav a[href="#knowledge"]');await heading('知识点');
-  assert(await contains('.empty-state','还没有标记卡点'));
+  const {cases,nodes}=JSON.parse(readFileSync(join(dist,'content.json'),'utf8'));
+  const readings=cases.filter(c=>!c.exampleOf).sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt));
+  const focus="don't quite land the way they ought to";
+  const capture=async name=>{
+    if(!process.env.SCREENSHOT_PATH)return;
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    writeFileSync(process.env.SCREENSHOT_PATH+'.'+name+'.png',Buffer.from(shot.data,'base64'));
+  };
+  const search=async q=>evaluate("document.querySelector('.search').value="+JSON.stringify(q)+";document.querySelector('.search').dispatchEvent(new Event('input'))");
+  const cards=()=>evaluate("[...document.querySelectorAll('.card-sentence')].map(a=>a.hash)");
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:950,deviceScaleFactor:1,mobile:false});
+  assert.equal(await evaluate("document.querySelectorAll('.tree-node').length"),nodes.length);
+  await capture('tree');
+  await click('.tree-row a[href="#node/syn-word-classes"]');await heading('词类');
+  assert(await contains('.sentence-card','She is so happy'));
   await click('nav a[href="#practice"]');await heading('习题');
-  assert(await contains('.empty-state','先选一个'));
+  assert.equal(await evaluate("document.querySelectorAll('.question').length"),nodes.length);
+  await capture('practice');
+  for(const [i,n] of nodes.entries()){
+    const q='.practice-item:nth-child('+(i+1)+')';
+    await click(q+' .choices button:nth-child('+(n.exercise.answer+1)+')');
+    assert(await contains(q+' .feedback','正确。'+n.exercise.explanation));
+  }
+  await search('The printer doesn’t start as quickly as it used to.');
+  assert.equal(await evaluate("document.querySelectorAll('.practice-item').length"),1);
   await click('nav a[href="#sentences"]');await heading('句子');
-  const {cases} = JSON.parse(readFileSync(join(dist,'content.json'),'utf8'));
-  const readings = cases.filter(c=>!c.exampleOf);
-  const focus = "don't quite land the way they ought to";
-  assert.deepEqual(await evaluate("[...document.querySelectorAll('.card-sentence')].map(a=>a.hash).sort()"),
-    readings.map(c=>'#case/'+c.id).sort());
-  await click('a[href="#case/case-expression-effect"]');await heading('这些词句');
+  assert.deepEqual(await cards(),readings.map(c=>'#case/'+c.id));
+  await capture('list');
+  for(const q of ['Osmani','full generation','don’t quite LAND','动词短语省略']){
+    await search(q);
+    assert((await cards()).includes('#case/case-expression-effect'),q);
+  }
+  await search('xyz-nomatch');assert.deepEqual(await cards(),[]);
+  await click('.results button');
+  await click('.modes button:last-child');
+  await click('[data-tag="概括"]');
+  assert.deepEqual(await cards(),readings.filter(c=>c.tags.includes('概括')).map(c=>'#case/'+c.id));
+  await click('.modes button:first-child');
+  await click('a[href="#case/case-expression-effect"]');await heading('读起来还差一点');
   assert.equal(await evaluate("document.querySelector('.reading mark').textContent"),focus);
   assert.equal(await evaluate("document.querySelectorAll('.reading mark').length"),1);
   assert(await evaluate("document.querySelector('.source-line a').hostname==='x.com'"));
@@ -92,17 +121,19 @@ try{
   assert.equal(await evaluate("document.querySelectorAll('.gap-row input:checked').length"),0);
   await click('#gap-syn-vp-ellipsis');
   await click('nav a[href="#practice"]');await heading('习题');
-  assert(await contains('.practice-item .small a',focus));
-  await click('.practice-item .small a');await heading('这些词句');
-  await click('.gap-action a');await heading('省略');
+
+  await click('.tools input[type=checkbox]');
+  await click('.practice-item summary');
+  await click('.practice-item a[href="#case/case-expression-effect"]');await heading('读起来还差一点');
+  await click('.gap-action a[href="#node/syn-vp-ellipsis"]');await heading('省略');
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.card-sentence')].map(a=>a.hash).sort()"),
     readings.filter(c=>c.diagnostics.some(d=>d.node==='syn-vp-ellipsis')).map(c=>'#case/'+c.id).sort());
-  await click('.sentence-card a[href="#case/case-expression-effect"]');await heading('这些词句');
+  await click('.sentence-card a[href="#case/case-expression-effect"]');await heading('读起来还差一点');
   await click('#gap-syn-vp-ellipsis');
   await evaluate("location.hash='#case/case-ellipsis'");
   await waitFor(()=>evaluate("location.hash==='#case/case-expression-effect'"),'old example link');
   await click('nav a[href="#sentences"]');await heading('句子');
-  assert(await contains('.section-heading','词与词性'));
+
   await click('a[href="#case/case-word-classes"]');await heading('用两句辨认词类');
   assert(await contains('.plain-sentence','She is so happy'));
   await click('.toggle:nth-child(1)');
@@ -114,26 +145,31 @@ try{
   await click('.word-layer .piece-button');
   assert.equal(await evaluate("document.activeElement.id"),'gap-syn-adjective-adverb');
   await click('#gap-syn-pronoun-role');
-  assert(await contains('.gap-action a','查看知识点'));
+  assert(await contains('.gap-action a','代词'));
   await click('nav a[href="#knowledge"]');await heading('知识点');
+  await click('.tools input[type=checkbox]');
   assert.equal(await evaluate("document.querySelectorAll('.tree-node.chosen').length"),1);
   assert.equal(await evaluate("document.querySelectorAll('.tree-node.context-node').length"),1);
   await click('.tree-node.chosen a');await heading('代词');
   assert(await contains('.sentence-card','She is so happy'));
   await click('nav a[href="#practice"]');await heading('习题');
+  await click('.tools input[type=checkbox]');
   assert.equal(await evaluate("document.querySelectorAll('.question').length"),1);
   await click('.choices button:first-child');
   assert(await contains('.feedback','。'));
   assert.equal(await evaluate('localStorage.length+sessionStorage.length'),0);
   await send('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:1,mobile:true});
-  await click('nav a[href="#home"]');await heading('看清一句话');
+  await click('nav a[href="#home"]');await heading('从一句话读懂');
   assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),'mobile home overflow');
-  await click('.hero-sentence');await heading('这些词句');
+  await click('nav a[href="#sentences"]');await heading('句子');
+  assert.equal(await evaluate("document.querySelector('.tag-menu').open"),false);
+  await capture('mobile');
+  await click('a[href="#case/case-expression-effect"]');await heading('读起来还差一点');
   await click('.toggle:nth-child(3)');
   assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),'mobile annotation overflow');
   if(process.env.SCREENSHOT_PATH){const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(process.env.SCREENSHOT_PATH,Buffer.from(shot.data,'base64'))}
   await send('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
-  for(const [hash,name] of [['#home','看清一句话'],['#sentences','句子'],['#knowledge','知识点'],['#practice','习题'],['#case/case-word-classes','用两句辨认词类'],['#case/case-expression-effect','这些词句']]){
+  for(const [hash,name] of [['#home','从一句话读懂'],['#sentences','句子'],['#knowledge','知识点'],['#practice','习题'],['#case/case-word-classes','用两句辨认词类'],['#case/case-expression-effect','读起来还差一点']]){
     await evaluate('location.hash='+JSON.stringify(hash));
     await heading(name);
     assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),'320px overflow '+hash);
@@ -141,6 +177,11 @@ try{
   for(const c of readings.filter(item=>item.focus)){
     await evaluate('location.hash='+JSON.stringify('#case/'+c.id));
     await heading(c.title);
+    assert.equal(await evaluate("document.querySelectorAll('.gap-copy p').length"),c.diagnostics.length);
+    if(c.focus.start===0&&c.focus.end===c.sentence.length){
+      assert.equal(await evaluate("document.querySelectorAll('.case-detail > .source-link').length"),c.refs.length);
+      continue;
+    }
     assert.equal(await evaluate("document.querySelector('.reading mark').textContent"),c.sentence.slice(c.focus.start,c.focus.end));
     assert.equal(await evaluate("document.querySelector('.reading .passage').textContent"),c.sentence);
     assert.equal(await evaluate("document.querySelectorAll('.source-line a').length"),c.refs.length);
