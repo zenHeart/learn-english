@@ -124,6 +124,11 @@
       "id": "rosen-arguments",
       "title": "Liam Rosen — Beginner’s Guide to Arguing Constructively",
       "url": "https://liamrosen.com/arguments"
+    },
+    {
+      "id": "word-classes",
+      "title": "Cambridge Grammar Today — Word classes and phrase classes",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-classes-and-phrase-"
     }
   ],
   "nodes": [
@@ -167,7 +172,8 @@
         "answer": 1,
         "explanation": "with the audience 提供受众语境；land 表达效果，不是物理位置。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "sem-not-quite",
@@ -209,7 +215,8 @@
         "answer": 1,
         "explanation": "not quite 通常表示不完全；是否有部分效果仍需看语境。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "syn-the-way",
@@ -252,7 +259,8 @@
         "answer": 1,
         "explanation": "从句 we had hoped 描述预期的发展方式或状态。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "sem-ought-to",
@@ -295,7 +303,8 @@
         "answer": 1,
         "explanation": "这里是合理预期或应然状态，不能单凭句子断言一定正常。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "syn-vp-ellipsis",
@@ -337,7 +346,8 @@
         "answer": 1,
         "explanation": "从前面的 turn on 恢复语义：they used to turn on。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "prag-expected-effect",
@@ -377,7 +387,8 @@
         "answer": 0,
         "explanation": "反应不理想是句子支持的推断；具体反应与原因需要额外证据。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "lex-majority",
@@ -414,7 +425,8 @@
         "answer": 1,
         "explanation": "vast majority 强调比例很大，但没有表达 all。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "lex-wit-battle",
@@ -451,7 +463,8 @@
         "answer": 1,
         "explanation": "battle of wits 是隐喻性搭配，突出言语和智力的竞争。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "prag-ego-display",
@@ -489,7 +502,8 @@
         "answer": 1,
         "explanation": "put something on display 在这里是比喻用法，表示公开显露。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "lex-destructive-fashion",
@@ -528,7 +542,8 @@
         "answer": 1,
         "explanation": "in a/an + adjective + fashion 是正式的方式表达。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
     },
     {
       "id": "prag-generalization",
@@ -567,7 +582,162 @@
         "answer": 1,
         "explanation": "语言练习可以保留句子，但现实断言仍需要独立来源。"
       },
-      "visibility": "public"
+      "visibility": "public",
+      "parent": null
+    },
+    {
+      "id": "syn-word-classes",
+      "domain": "syntax",
+      "title": "词类：词在句中的角色",
+      "form": "word class in context",
+      "meaning": "词类描述词在句子中的语法角色。",
+      "explanation": "同一个拼写在不同句子中可能属于不同词类，因此应结合句法位置和功能判断。此处用名词、动词、形容词、副词、代词、限定词、介词、连词、感叹词九类作为学习索引。",
+      "constraint": "九类是教学索引，不能仅凭词义或词尾判断；真实语法分析还可能采用更细分类。",
+      "contrast": "fast 在 a fast car 中是形容词，在 run fast 中是副词。",
+      "examples": [
+        {
+          "en": "The child laughed loudly.",
+          "zh": "孩子大声笑了。"
+        },
+        {
+          "en": "This is a fast train.",
+          "zh": "这是一列快车。"
+        }
+      ],
+      "related": [
+        "syn-pronoun-role",
+        "syn-adjective-adverb",
+        "syn-preposition-conjunction"
+      ],
+      "refs": [
+        "word-classes"
+      ],
+      "exercise": {
+        "prompt": "fast 在 She runs fast 中属于哪一类？",
+        "options": [
+          "形容词",
+          "副词",
+          "名词"
+        ],
+        "answer": 1,
+        "explanation": "fast 修饰 runs，在这个句子中作副词。"
+      },
+      "visibility": "public",
+      "parent": null
+    },
+    {
+      "id": "syn-pronoun-role",
+      "domain": "syntax",
+      "title": "代词：she 指回谁",
+      "form": "she + verb",
+      "meaning": "she 是人称代词，可指回前文提到的女性人物。",
+      "explanation": "第二句的 she 指回第一句的 the beautiful girl，避免重复整个名词短语。确定所指需要上下文。",
+      "constraint": "指代关系须由语境支持；没有先行信息时不能擅自确定 she 是谁。",
+      "contrast": "the girl 是名词短语；she 在句中代替该名词短语。",
+      "examples": [
+        {
+          "en": "A woman waved. She smiled.",
+          "zh": "一位女士挥手。她笑了。"
+        },
+        {
+          "en": "Mina called, and she left a message.",
+          "zh": "米娜打了电话，并留了言。"
+        }
+      ],
+      "related": [
+        "syn-word-classes"
+      ],
+      "refs": [
+        "word-classes"
+      ],
+      "exercise": {
+        "prompt": "A teacher entered. She sat down. She 指向什么？",
+        "options": [
+          "teacher",
+          "entered",
+          "down"
+        ],
+        "answer": 0,
+        "explanation": "she 指回前句的 a teacher。"
+      },
+      "visibility": "public",
+      "parent": "syn-word-classes"
+    },
+    {
+      "id": "syn-adjective-adverb",
+      "domain": "syntax",
+      "title": "形容词与副词：happy / quickly / so",
+      "form": "adjective after be; adverb modifying verb or adjective",
+      "meaning": "happy 是形容词，quickly 与 so 在示例中是副词。",
+      "explanation": "happy 描述 she 的状态，位于系动词 is 之后；quickly 说明 runs 的方式；so 修饰形容词 happy 的程度。不能把所有位于动词后的词都判成副词。",
+      "constraint": "有些词可兼任不同词类，判断要看具体句中的功能。",
+      "contrast": "She is happy 的 happy 是形容词；She smiles happily 的 happily 是副词。",
+      "examples": [
+        {
+          "en": "The room is quiet.",
+          "zh": "房间很安静。"
+        },
+        {
+          "en": "They spoke quietly.",
+          "zh": "他们轻声说话。"
+        }
+      ],
+      "related": [
+        "syn-word-classes"
+      ],
+      "refs": [
+        "word-classes"
+      ],
+      "exercise": {
+        "prompt": "The child is calm. calm 在这里是什么？",
+        "options": [
+          "形容词",
+          "副词",
+          "介词"
+        ],
+        "answer": 0,
+        "explanation": "calm 描述主语的状态，位于系动词 is 之后。"
+      },
+      "visibility": "public",
+      "parent": "syn-word-classes"
+    },
+    {
+      "id": "syn-preposition-conjunction",
+      "domain": "syntax",
+      "title": "介词 in 与连词 and",
+      "form": "in + noun phrase; verb and verb",
+      "meaning": "in 引出地点关系；and 连接并列成分。",
+      "explanation": "in the park 说明动作发生的地点，in 与名词短语 the park 组成介词短语。and 连接同一主语的 runs 和 smiles，是并列连词。",
+      "constraint": "介词不限于地点，也可表达时间等关系；连词可以连接词、短语或分句。",
+      "contrast": "in the park 表示地点关系；runs and smiles 连接两个动词。",
+      "examples": [
+        {
+          "en": "They waited in the hall.",
+          "zh": "他们在大厅等候。"
+        },
+        {
+          "en": "She reads and writes.",
+          "zh": "她读书，也写作。"
+        }
+      ],
+      "related": [
+        "syn-word-classes"
+      ],
+      "refs": [
+        "word-classes"
+      ],
+      "exercise": {
+        "prompt": "She sings and dances. and 在这里连接什么？",
+        "options": [
+          "两个动词",
+          "地点和人物",
+          "两个介词"
+        ],
+        "answer": 0,
+        "explanation": "and 连接 sings 与 dances。"
+      },
+      "visibility": "public",
+      "parent": "syn-word-classes"
     }
   ],
   "cases": [
@@ -615,7 +785,51 @@
       },
       "origin": "original-example",
       "visibility": "public",
-      "refs": []
+      "refs": [],
+      "group": "sentence",
+      "annotations": [
+        {
+          "start": 16,
+          "end": 21,
+          "label": "quite",
+          "node": "sem-not-quite"
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "label": "land",
+          "node": "lex-land-effect"
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "label": "the way",
+          "node": "syn-the-way"
+        },
+        {
+          "start": 40,
+          "end": 48,
+          "label": "ought to",
+          "node": "sem-ought-to"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 9,
+          "label": "主语"
+        },
+        {
+          "start": 10,
+          "end": 26,
+          "label": "动作与程度"
+        },
+        {
+          "start": 27,
+          "end": 48,
+          "label": "预期方式"
+        }
+      ]
     },
     {
       "id": "case-expected-way",
@@ -645,7 +859,39 @@
       },
       "origin": "original-example",
       "visibility": "public",
-      "refs": []
+      "refs": [],
+      "group": "sentence",
+      "annotations": [
+        {
+          "start": 17,
+          "end": 24,
+          "label": "the way",
+          "node": "syn-the-way"
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "label": "would",
+          "node": "syn-vp-ellipsis"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 6,
+          "label": "主语"
+        },
+        {
+          "start": 7,
+          "end": 16,
+          "label": "动作"
+        },
+        {
+          "start": 17,
+          "end": 44,
+          "label": "预期方式"
+        }
+      ]
     },
     {
       "id": "case-partial-negation",
@@ -671,7 +917,33 @@
       },
       "origin": "original-example",
       "visibility": "public",
-      "refs": []
+      "refs": [],
+      "group": "phrase",
+      "annotations": [
+        {
+          "start": 8,
+          "end": 13,
+          "label": "quite",
+          "node": "sem-not-quite"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 1,
+          "label": "主语"
+        },
+        {
+          "start": 2,
+          "end": 17,
+          "label": "认知与程度"
+        },
+        {
+          "start": 18,
+          "end": 34,
+          "label": "原因从句"
+        }
+      ]
     },
     {
       "id": "case-ellipsis",
@@ -705,7 +977,39 @@
       },
       "origin": "original-example",
       "visibility": "public",
-      "refs": []
+      "refs": [],
+      "group": "sentence",
+      "annotations": [
+        {
+          "start": 30,
+          "end": 37,
+          "label": "the way",
+          "node": "syn-the-way"
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "label": "should",
+          "node": "syn-vp-ellipsis"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 14,
+          "label": "主语"
+        },
+        {
+          "start": 15,
+          "end": 29,
+          "label": "动作"
+        },
+        {
+          "start": 30,
+          "end": 47,
+          "label": "预期方式"
+        }
+      ]
     },
     {
       "id": "case-online-debate",
@@ -741,6 +1045,53 @@
       "visibility": "public",
       "refs": [
         "rosen-arguments"
+      ],
+      "group": "discourse",
+      "annotations": [
+        {
+          "start": 54,
+          "end": 72,
+          "label": "battle of the wits",
+          "node": "lex-wit-battle"
+        },
+        {
+          "start": 82,
+          "end": 105,
+          "label": "egos are put on display",
+          "node": "prag-ego-display"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "主语"
+        },
+        {
+          "start": 9,
+          "end": 36,
+          "label": "场景限定"
+        },
+        {
+          "start": 38,
+          "end": 51,
+          "label": "观点框架"
+        },
+        {
+          "start": 52,
+          "end": 72,
+          "label": "核心比喻"
+        },
+        {
+          "start": 73,
+          "end": 105,
+          "label": "补充说明"
+        },
+        {
+          "start": 106,
+          "end": 140,
+          "label": "并列结果"
+        }
       ]
     },
     {
@@ -777,6 +1128,197 @@
       "visibility": "public",
       "refs": [
         "rosen-arguments"
+      ],
+      "group": "phrase",
+      "annotations": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "the vast majority of",
+          "node": "lex-majority"
+        },
+        {
+          "start": 43,
+          "end": 67,
+          "label": "in a destructive fashion",
+          "node": "lex-destructive-fashion"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 36,
+          "label": "主语"
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "label": "动作"
+        },
+        {
+          "start": 43,
+          "end": 67,
+          "label": "方式"
+        }
+      ]
+    },
+    {
+      "id": "case-word-classes",
+      "title": "用两句辨认词类",
+      "sentence": "Wow. The beautiful girl runs quickly in the park and smiles. She is so happy.",
+      "meaning": "一个女孩在公园里快速奔跑并微笑。第二句用 she 再次指向她，并描述她很开心。",
+      "context": "原创教学句组。逐词标签展示九类词性；知识链接聚焦已明确提出的辨析问题。",
+      "group": "word-class",
+      "annotations": [
+        {
+          "start": 0,
+          "end": 3,
+          "label": "感叹词",
+          "node": null
+        },
+        {
+          "start": 5,
+          "end": 8,
+          "label": "限定词",
+          "node": null
+        },
+        {
+          "start": 9,
+          "end": 18,
+          "label": "形容词",
+          "node": "syn-adjective-adverb"
+        },
+        {
+          "start": 19,
+          "end": 23,
+          "label": "名词",
+          "node": null
+        },
+        {
+          "start": 24,
+          "end": 28,
+          "label": "动词",
+          "node": null
+        },
+        {
+          "start": 29,
+          "end": 36,
+          "label": "副词",
+          "node": "syn-adjective-adverb"
+        },
+        {
+          "start": 37,
+          "end": 39,
+          "label": "介词",
+          "node": "syn-preposition-conjunction"
+        },
+        {
+          "start": 40,
+          "end": 43,
+          "label": "限定词",
+          "node": null
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "label": "名词",
+          "node": null
+        },
+        {
+          "start": 49,
+          "end": 52,
+          "label": "连词",
+          "node": "syn-preposition-conjunction"
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "label": "动词",
+          "node": null
+        },
+        {
+          "start": 61,
+          "end": 64,
+          "label": "代词",
+          "node": "syn-pronoun-role"
+        },
+        {
+          "start": 65,
+          "end": 67,
+          "label": "动词",
+          "node": null
+        },
+        {
+          "start": 68,
+          "end": 70,
+          "label": "副词",
+          "node": "syn-adjective-adverb"
+        },
+        {
+          "start": 71,
+          "end": 76,
+          "label": "形容词",
+          "node": "syn-adjective-adverb"
+        }
+      ],
+      "diagnostics": [
+        {
+          "node": "syn-pronoun-role",
+          "question": "第二句的 she 指回谁？"
+        },
+        {
+          "node": "syn-adjective-adverb",
+          "question": "为什么 happy 是形容词，quickly 和 so 是副词？"
+        },
+        {
+          "node": "syn-preposition-conjunction",
+          "question": "in 与 and 在句中分别连接什么？"
+        }
+      ],
+      "exercise": {
+        "prompt": "The singer is calm and speaks softly. calm、and、softly 分别是什么词类？",
+        "options": [
+          "形容词、连词、副词",
+          "副词、介词、形容词",
+          "名词、连词、动词"
+        ],
+        "answer": 0,
+        "explanation": "calm 描述主语状态，and 连接表达，softly 修饰 speaks。"
+      },
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": [],
+      "structure": [
+        {
+          "start": 5,
+          "end": 23,
+          "label": "主语"
+        },
+        {
+          "start": 24,
+          "end": 36,
+          "label": "动作与方式"
+        },
+        {
+          "start": 37,
+          "end": 48,
+          "label": "地点"
+        },
+        {
+          "start": 49,
+          "end": 59,
+          "label": "并列动作"
+        },
+        {
+          "start": 61,
+          "end": 64,
+          "label": "指代主语"
+        },
+        {
+          "start": 65,
+          "end": 76,
+          "label": "状态"
+        }
       ]
     }
   ]
