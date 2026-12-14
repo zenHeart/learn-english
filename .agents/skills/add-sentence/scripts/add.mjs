@@ -23,6 +23,7 @@ export function addReading({reading, nodes = [], sources = []}) {
   const original = readFileSync(file, 'utf8');
   const data = JSON.parse(original);
   const {sentence, focus, annotations, structure} = reading;
+  if (!focus?.notes?.length) throw Error('请为疑问提供语境解释');
   const text = focus.text ?? sentence;
   if (focus.start === undefined && sentence.indexOf(text) !== sentence.lastIndexOf(text)) {
     throw Error('片段重复，请指定 focus.start');
@@ -35,7 +36,7 @@ export function addReading({reading, nodes = [], sources = []}) {
   if (!annotations.length || !structure.length) throw Error('请补充表达和结构标注');
   data.sources.push(...sources);
   data.nodes.push(...nodes);
-  data.cases.push({...reading, focus: match, exampleOf: null, visibility: 'public',
+  data.cases.push({...reading, addedAt: new Date().toISOString(), focus: match, exampleOf: null, visibility: 'public',
     annotations: spans(text, annotations), structure: spans(text, structure)});
   validate(data);
   if (readFileSync(file, 'utf8') !== original) throw Error('内容已更改，请重新读取');

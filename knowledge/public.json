@@ -173,14 +173,14 @@
         "land"
       ],
       "exercise": {
-        "prompt": "The apology didn't land with the audience. 最自然的含义是什么？",
+        "prompt": "The speaker paused, but the joke didn’t land. 听众的反应怎样？",
         "options": [
-          "道歉没有到达某个地点",
-          "道歉没有产生预期反应",
-          "听众没有听到任何声音"
+          "大概没像说话人希望的那样笑起来",
+          "确定没有听清笑话",
+          "先笑了，随后安静下来"
         ],
-        "answer": 1,
-        "explanation": "with the audience 提供受众语境；land 表达效果，不是物理位置。"
+        "answer": 0,
+        "explanation": "joke 让人预期听众会笑。didn’t land 说明笑话没奏效，具体原因还不清楚。"
       },
       "visibility": "public",
       "parent": null
@@ -216,14 +216,14 @@
         "quite"
       ],
       "exercise": {
-        "prompt": "The new ending doesn't quite work. 这句话是否断言结尾完全无效？",
+        "prompt": "The two accounts don’t quite match. 两份叙述是什么关系？",
         "options": [
-          "是，完全无效",
-          "否，只说明没有完全达到预期",
-          "是，结尾不存在"
+          "完全相反",
+          "细节完全一致",
+          "有些出入，差别多大还要看上下文"
         ],
-        "answer": 1,
-        "explanation": "not quite 通常表示不完全；是否有部分效果仍需看语境。"
+        "answer": 2,
+        "explanation": "把 not quite 当成一个整体读，只能确定两份叙述未完全吻合。"
       },
       "visibility": "public",
       "parent": null
@@ -260,14 +260,14 @@
         "construction"
       ],
       "exercise": {
-        "prompt": "The plan unfolded the way we had hoped. the way 在这里表达什么？",
+        "prompt": "The plan unfolded the way we had hoped. 哪个替换保留了原意？",
         "options": [
-          "地点",
-          "发展方式或状态",
-          "时间长度"
+          "because we had hoped",
+          "as we had hoped",
+          "when we had hoped"
         ],
         "answer": 1,
-        "explanation": "从句 we had hoped 描述预期的发展方式或状态。"
+        "explanation": "the way 在这里回答事情怎样发展。as 保留了这种比较，because 引出原因，when 引出时间。"
       },
       "visibility": "public",
       "parent": null
@@ -304,14 +304,14 @@
         "ought"
       ],
       "exercise": {
-        "prompt": "The tool ought to work now. 最可能表示什么？",
+        "prompt": "I’ve tightened the screw. The door ought to close properly now. 说话人有多确定？",
         "options": [
-          "工具被要求承担道德义务",
-          "根据情况，工具现在理应可以工作",
-          "工具已经确定损坏"
+          "已确认门能关好",
+          "要求听者去关门",
+          "根据刚才的修理，预计门能关好"
         ],
-        "answer": 1,
-        "explanation": "这里是合理预期或应然状态，不能单凭句子断言一定正常。"
+        "answer": 2,
+        "explanation": "前一句提供了预计能关好的理由。说话人没有说已经试过。"
       },
       "visibility": "public",
       "parent": null
@@ -347,14 +347,14 @@
         "ellipsis"
       ],
       "exercise": {
-        "prompt": "The lights don't turn on the way they used to. 句末 used to 之后省略了什么？",
+        "prompt": "The printer doesn’t start as quickly as it used to. 在 to 后补出原来的动作。",
         "options": [
-          "the lights",
-          "turn on",
-          "the way"
+          "start",
+          "starts",
+          "started"
         ],
-        "answer": 1,
-        "explanation": "从前面的 turn on 恢复语义：they used to turn on。"
+        "answer": 0,
+        "explanation": "从前面找回 start。used to 已表示从前的习惯，后面接动词原形。"
       },
       "visibility": "public",
       "parent": null
@@ -388,14 +388,14 @@
         "cefr"
       ],
       "exercise": {
-        "prompt": "In a wedding speech, a joke didn't land. 缺少更多上下文时，哪个解释最稳妥？",
+        "prompt": "The joke landed, but the warning didn’t. 听众最可能有什么反应？",
         "options": [
-          "它没有引发预期的反应",
-          "它一定冒犯了所有人",
-          "发言者没有讲出这个笑话"
+          "知道笑话和警告都是玩笑",
+          "听懂了警告，没听懂笑话",
+          "被逗笑了，却没把警告当回事"
         ],
-        "answer": 0,
-        "explanation": "反应不理想是句子支持的推断；具体反应与原因需要额外证据。"
+        "answer": 2,
+        "explanation": "笑话希望逗乐听众，警告希望让人警觉。第二个分句省去了 land，评价标准随主语改变。"
       },
       "visibility": "public",
       "parent": null
@@ -426,14 +426,14 @@
         "majority"
       ],
       "exercise": {
-        "prompt": "The vast majority of the team supported the change. 这句话是否等于每个人都支持？",
+        "prompt": "The vast majority of those surveyed agreed. 哪个概括保留了原来的范围和程度？",
         "options": [
-          "是，每个人都支持",
-          "否，只说明绝大多数支持，仍可能有少数不同意",
-          "无法判断 team 是什么"
+          "所有受访者都同意",
+          "绝大多数受访者同意",
+          "全球绝大多数人同意"
         ],
         "answer": 1,
-        "explanation": "vast majority 强调比例很大，但没有表达 all。"
+        "explanation": "vast 加强 majority 表达的比例，of those surveyed 把讨论范围限定在受访者中。"
       },
       "visibility": "public",
       "parent": null
@@ -464,14 +464,14 @@
         "wit"
       ],
       "exercise": {
-        "prompt": "The debate felt like a battle of wits. 最稳妥的理解是什么？",
+        "prompt": "The interview turned into a battle of wits. 采访发生了什么变化？",
         "options": [
-          "辩论现场发生了身体冲突",
-          "辩论被描述为机智和思考能力的较量",
-          "辩论一定有正式比赛冠军"
+          "双方开始斗智，互相试探",
+          "双方开始争论谁更有资历",
+          "采访者单方面发表了演说"
         ],
-        "answer": 1,
-        "explanation": "battle of wits 是隐喻性搭配，突出言语和智力的竞争。"
+        "answer": 0,
+        "explanation": "wits 提示双方在机智和临场反应上较量。句子没有限定他们争论的具体话题。"
       },
       "visibility": "public",
       "parent": null
@@ -503,14 +503,14 @@
         "display"
       ],
       "exercise": {
-        "prompt": "Their egos were put on display. 这句话直接说明什么？",
+        "prompt": "The meeting put several big egos on display. 这句话对与会者有什么评价？",
         "options": [
-          "他们接受了心理诊断",
-          "他们的自我表现或优越感在公开互动中显露出来",
-          "他们站在展览柜里"
+          "他们展示了专业成果",
+          "他们表现得很谦逊",
+          "几个人争相表现自己"
         ],
-        "answer": 1,
-        "explanation": "put something on display 在这里是比喻用法，表示公开显露。"
+        "answer": 2,
+        "explanation": "on display 表示让人看见。big egos 让评价带有批评意味，指几个人显得自我膨胀。"
       },
       "visibility": "public",
       "parent": null
@@ -543,14 +543,14 @@
         "fashion"
       ],
       "exercise": {
-        "prompt": "argue in a destructive fashion 中 fashion 表达什么？",
+        "prompt": "She answered in a measured fashion. 怎样理解这句话？",
         "options": [
-          "时尚潮流",
-          "方式或做事的风格",
-          "一件衣服"
+          "她回答得很有分寸",
+          "她量了一下才作答",
+          "她按流行的说法回答"
         ],
-        "answer": 1,
-        "explanation": "in a/an + adjective + fashion 是正式的方式表达。"
+        "answer": 0,
+        "explanation": "in a measured fashion 说明她怎样回答。这里的 fashion 可以换成 way。"
       },
       "visibility": "public",
       "parent": null
@@ -583,14 +583,14 @@
         "cefr"
       ],
       "exercise": {
-        "prompt": "如何阅读“the vast majority of people ...”这类教学句？",
+        "prompt": "A columnist writes, “Most commuters prefer silence.” 只看这句话能确定什么？",
         "options": [
-          "把它当作已经核验的全球统计",
-          "识别 vast majority 的范围，同时把句子观点与事实证据分开",
-          "把 vast majority 翻译成 everyone"
+          "作者调查过每一位通勤者",
+          "作者认为过半数通勤者喜欢安静",
+          "所有通勤者都喜欢安静"
         ],
         "answer": 1,
-        "explanation": "语言练习可以保留句子，但现实断言仍需要独立来源。"
+        "explanation": "most 给出作者概括的范围。是否做过调查，样本能否代表通勤者，都要另找证据。"
       },
       "visibility": "public",
       "parent": null
@@ -623,14 +623,14 @@
         "word-classes"
       ],
       "exercise": {
-        "prompt": "fast 在 She runs fast 中属于哪一类？",
+        "prompt": "a fast train 和 The train moves fast 中，fast 的词性依次是什么？",
         "options": [
-          "形容词",
-          "副词",
-          "名词"
+          "副词、形容词",
+          "形容词、形容词",
+          "形容词、副词"
         ],
-        "answer": 1,
-        "explanation": "fast 修饰 runs，在这个句子中作副词。"
+        "answer": 2,
+        "explanation": "第一个 fast 描写名词 train，第二个说明 moves 的速度。词形相同，修饰对象不同。"
       },
       "visibility": "public",
       "parent": null
@@ -661,14 +661,14 @@
         "word-classes"
       ],
       "exercise": {
-        "prompt": "A teacher entered. She sat down. She 指向什么？",
+        "prompt": "Maya left a note for her brothers. She signed it in blue. She 和 it 分别指什么？",
         "options": [
-          "teacher",
-          "entered",
-          "down"
+          "Maya 和那张便条",
+          "兄弟们和那张便条",
+          "Maya 和蓝色的笔"
         ],
         "answer": 0,
-        "explanation": "she 指回前句的 a teacher。"
+        "explanation": "She 指单数人物 Maya。签名的对象是上句提到的便条，in blue 说明用什么颜色签名。"
       },
       "visibility": "public",
       "parent": "syn-word-classes"
@@ -699,14 +699,14 @@
         "word-classes"
       ],
       "exercise": {
-        "prompt": "The child is calm. calm 在这里是什么？",
+        "prompt": "The child stayed calm and replied quietly. 哪个词描述孩子的状态？",
         "options": [
-          "形容词",
-          "副词",
-          "介词"
+          "quietly",
+          "calm",
+          "replied"
         ],
-        "answer": 0,
-        "explanation": "calm 描述主语的状态，位于系动词 is 之后。"
+        "answer": 1,
+        "explanation": "stayed 后的 calm 说明孩子保持什么状态。quietly 修饰 replied，说明怎么回答。"
       },
       "visibility": "public",
       "parent": "syn-word-classes"
@@ -737,14 +737,14 @@
         "word-classes"
       ],
       "exercise": {
-        "prompt": "She sings and dances. and 在这里连接什么？",
+        "prompt": "She sat in the garden and read. 哪两个词共用主语 She？",
         "options": [
-          "两个动词",
-          "地点和人物",
-          "两个介词"
+          "in 和 and",
+          "garden 和 read",
+          "sat 和 read"
         ],
-        "answer": 0,
-        "explanation": "and 连接 sings 与 dances。"
+        "answer": 2,
+        "explanation": "in 引出地点 the garden。and 并列两个动作，坐着和阅读的人都是 She。"
       },
       "visibility": "public",
       "parent": "syn-word-classes"
@@ -753,26 +753,25 @@
   "cases": [
     {
       "id": "case-expression-effect",
-      "title": "这些词句为什么读着差一点？",
-      "sentence": "AI can now produce much smoother prose. Yet a few phrases in a polished draft still don't quite land the way they ought to.",
-      "context": "原文大意是，模型写作进步很大，但读者仍能从一些用词和句式中察觉 AI 的痕迹。下面用改写的语境练习这处表达。",
-      "meaning": "可即使稿子已经润色过，有些措辞读起来还是差了那么一点，没那么自然。",
-      "origin": "original-example",
+      "title": "明明写得更好了，为什么读起来还差一点？",
+      "sentence": "I think full generation in a way that really feels human is still a way off. The models keep improving and so does their writing (as you've seen with Opus 5.5 and friends), but you still see AI patterns in it today. That doesn't mean it hasn't gotten significantly better. It has. But a human reader can still pick up certain words or sentence constructions that don't quite land the way they ought to.",
+      "context": "作者先肯定 AI 写作的进步，再用 But 引出读者仍能察觉的细节。",
+      "meaning": "但人读起来还是能察觉，有些用词或句式总差了那么一点，没达到本该有的效果。",
+      "origin": "attributed-quotation",
       "visibility": "public",
       "refs": [
         "osmani-writing",
         "osmani-reading"
       ],
-      "group": "sentence",
       "exampleOf": null,
       "focus": {
-        "start": 84,
-        "end": 122,
+        "start": 363,
+        "end": 401,
         "restored": "land",
         "notes": [
           {
             "node": "lex-land-effect",
-            "text": "先只读 phrases land，主语是措辞，land 说的是它们在读者心里产生了怎样的效果。笑话讲得好能逗笑人，用词选得好能让人读着自然、贴切，这两种效果都可以用 land 来说。"
+            "text": "先把主语接回来。that 指前面的 certain words or sentence constructions。这里的 land 说的是表达在读者心里产生效果。笑话要让人笑，措辞要让人觉得自然、贴切。"
           },
           {
             "node": "syn-vp-ellipsis",
@@ -780,11 +779,11 @@
           },
           {
             "node": "syn-the-way",
-            "text": "把 the way they ought to [land] 连起来读，意思是“按这些表达本该起作用的方式”。the way 把实际读感和理想读感放到一起比较。"
+            "text": "把 the way 换成 in the way，读成“以……的方式”。they ought to [land] 说明本来该怎样打动读者。整个短语修饰第一个 land，把实际读感和预期放在一起比较。"
           },
           {
             "node": "sem-ought-to",
-            "text": "they 指改写句中的 a few phrases，也就是原文提到的用词和句式。这里的 ought to 说的是理想情况下这些表达应该有什么效果。"
+            "text": "they 指前面那些用词或句式。ought to 在这里说的是理想读感，约等于 should。把它理解成“这些词有义务做什么”，句意就接不上了。"
           },
           {
             "node": "sem-not-quite",
@@ -811,7 +810,7 @@
         },
         {
           "node": "sem-ought-to",
-          "question": "这些词句也能有“义务”吗？"
+          "question": "they 指谁？这些词句也能有“义务”吗？"
         },
         {
           "node": "sem-not-quite",
@@ -844,8 +843,8 @@
         {
           "start": 25,
           "end": 29,
-          "label": "这些措辞",
-          "node": "prag-expected-effect"
+          "label": "用词和句式",
+          "node": "sem-ought-to"
         },
         {
           "start": 30,
@@ -867,15 +866,22 @@
         }
       ],
       "exercise": {
-        "prompt": "The closing lines don’t quite land the way they ought to. 如果把最后省去的动词补回来，应该选哪一个？",
+        "prompt": "The last line of the speech didn’t quite land the way we hoped it would. 听众的反应如何？",
         "options": [
-          "read",
-          "land",
-          "ought"
+          "听众根本没听清最后一句",
+          "最后一句的效果与预期有些差距",
+          "听众的反应完全符合预期"
         ],
         "answer": 1,
-        "explanation": "they 指结尾那几句话。前面说实际效果，后面说本应有的效果，两处用的都是 land。"
-      }
+        "explanation": "would 后可以补出 land。the way we hoped it would 给出比较标准，didn’t quite 表示未完全达到。听众听没听清，句子没有交代。"
+      },
+      "tags": [
+        "写作",
+        "语境推断",
+        "程度否定",
+        "省略"
+      ],
+      "addedAt": "2026-12-14T19:26:11+08:00"
     },
     {
       "id": "case-jokes",
@@ -922,7 +928,6 @@
       "origin": "original-example",
       "visibility": "public",
       "refs": [],
-      "group": "sentence",
       "annotations": [
         {
           "start": 16,
@@ -998,7 +1003,6 @@
       "origin": "original-example",
       "visibility": "public",
       "refs": [],
-      "group": "sentence",
       "annotations": [
         {
           "start": 17,
@@ -1058,7 +1062,6 @@
       "origin": "original-example",
       "visibility": "public",
       "refs": [],
-      "group": "phrase",
       "annotations": [
         {
           "start": 8,
@@ -1120,7 +1123,6 @@
       "origin": "original-example",
       "visibility": "public",
       "refs": [],
-      "group": "sentence",
       "annotations": [
         {
           "start": 30,
@@ -1157,10 +1159,10 @@
     },
     {
       "id": "case-online-debate",
-      "title": "辩论、机智与公开展示",
+      "title": "为什么把辩论说成一场较量？",
       "sentence": "Debates, especially in online spaces, are viewed as a battle of the wits in which egos are put on display and there can be only one \"winner\".",
-      "meaning": "这句话把辩论描述成一种机智较量，并说参与者的自我表现会被公开展示；“只能有一个赢家”强化了对抗性的框架。",
-      "context": "Liam Rosen 文章中的短引文，用于分析隐喻、被动式和概括性表达；这是作者的观点，不是对所有线上讨论的事实判定。",
+      "meaning": "人们常把辩论，尤其是网上的辩论，看成一场斗智。大家争相表现自己，最后只能有一个“赢家”。",
+      "context": "作者在描述一种常见的辩论观念。留意谁在展示什么，以及谁把辩论看成输赢之争。",
       "diagnostics": [
         {
           "node": "lex-wit-battle",
@@ -1190,7 +1192,6 @@
       "refs": [
         "rosen-arguments"
       ],
-      "group": "discourse",
       "annotations": [
         {
           "start": 54,
@@ -1238,14 +1239,39 @@
         }
       ],
       "exampleOf": null,
-      "focus": null
+      "focus": {
+        "start": 0,
+        "end": 141,
+        "restored": null,
+        "notes": [
+          {
+            "node": "lex-wit-battle",
+            "text": "把 battle 和后面的 wits 连起来看，较量的是机智。原文写 a battle of the wits，自己表达时常说 a battle of wits。"
+          },
+          {
+            "node": "prag-ego-display",
+            "text": "放在橱窗里展示的通常是物品。这里被摆出来的是 egos，暗示参与者想让别人看到自己多聪明。"
+          },
+          {
+            "node": "prag-generalization",
+            "text": "especially 把焦点落在网络场景。are viewed as 引出某些人眼里的辩论，后面的 only one 也属于这种输赢观。"
+          }
+        ]
+      },
+      "tags": [
+        "辩论",
+        "隐喻",
+        "语境推断",
+        "概括"
+      ],
+      "addedAt": "2026-12-14T16:41:25+08:00"
     },
     {
       "id": "case-vast-majority",
-      "title": "the vast majority of 与方式表达",
+      "title": "绝大多数人，还是所有人？",
       "sentence": "the vast majority of people on earth argue in a destructive fashion.",
-      "meaning": "句子声称“地球上绝大多数人以破坏性的方式争论”；其中 vast majority 表示很大的比例，in a destructive fashion 表示方式。",
-      "context": "Liam Rosen 文章中的短引文，用于拆解搭配和讨论概括性陈述的证据边界；不将其当作已核验的全球统计。",
+      "meaning": "作者认为，世上绝大多数人争论起来都会伤害彼此。",
+      "context": "作者在概括一种争论习惯。把“有多少人”和“怎样争论”分开读。",
       "diagnostics": [
         {
           "node": "lex-majority",
@@ -1275,7 +1301,6 @@
       "refs": [
         "rosen-arguments"
       ],
-      "group": "phrase",
       "annotations": [
         {
           "start": 0,
@@ -1308,15 +1333,39 @@
         }
       ],
       "exampleOf": null,
-      "focus": null
+      "focus": {
+        "start": 0,
+        "end": 68,
+        "restored": null,
+        "notes": [
+          {
+            "node": "lex-majority",
+            "text": "先看 majority，人数已经超过一半。加上 vast，强调占比很大，但仍然不能说人人如此。"
+          },
+          {
+            "node": "lex-destructive-fashion",
+            "text": "用 how 提问。How do they argue? 回答是 in a destructive fashion，整组修饰 argue，表示争论的方式具有破坏性。"
+          },
+          {
+            "node": "prag-generalization",
+            "text": "people on earth 把范围扩大到全球。你能读懂作者的概括，至于它是否符合事实，还需要调查证据。"
+          }
+        ]
+      },
+      "tags": [
+        "辩论",
+        "数量表达",
+        "方式短语",
+        "概括"
+      ],
+      "addedAt": "2026-12-14T16:41:25+08:00"
     },
     {
       "id": "case-word-classes",
       "title": "用两句辨认词类",
       "sentence": "Wow. The beautiful girl runs quickly in the park and smiles. She is so happy.",
-      "meaning": "一个女孩在公园里快速奔跑并微笑。第二句用 she 再次指向她，并描述她很开心。",
-      "context": "原创教学句组。逐词标签展示九类词性；知识链接聚焦已明确提出的辨析问题。",
-      "group": "word-class",
+      "meaning": "哇！那个漂亮的女孩在公园里飞快地跑着，脸上带着笑。她真开心。",
+      "context": "在同一组句子里观察九类词性。试着说出 in 和 and 各自连接什么，再看 happy 描述的是谁。",
       "annotations": [
         {
           "start": 0,
@@ -1469,7 +1518,32 @@
         }
       ],
       "exampleOf": null,
-      "focus": null
+      "focus": {
+        "start": 0,
+        "end": 77,
+        "restored": null,
+        "notes": [
+          {
+            "node": "syn-pronoun-role",
+            "text": "前一句已经提到 the beautiful girl。第二句用 She 继续说这个女孩，She 是代词，在这句里作主语。"
+          },
+          {
+            "node": "syn-adjective-adverb",
+            "text": "先问修饰谁。beautiful 描写 girl，happy 在 is 后说明她的状态。quickly 说明跑得多快，so 加强 happy 的程度。"
+          },
+          {
+            "node": "syn-preposition-conjunction",
+            "text": "in 带出 the park，整个介词短语说明在哪儿跑。and 把 runs quickly in the park 和 smiles 并列起来，两个动作共用主语。"
+          }
+        ]
+      },
+      "tags": [
+        "词性",
+        "指代",
+        "修饰关系",
+        "并列"
+      ],
+      "addedAt": "2026-12-14T17:41:49+08:00"
     }
   ]
 }
