@@ -69,9 +69,11 @@ try{
   await click('nav a[href="#practice"]');await heading('习题');
   assert(await contains('.empty-state','先选一个'));
   await click('nav a[href="#sentences"]');await heading('句子');
+  const {cases} = JSON.parse(readFileSync(join(dist,'content.json'),'utf8'));
+  const readings = cases.filter(c=>!c.exampleOf);
   const focus = "don't quite land the way they ought to";
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.card-sentence')].map(a=>a.hash).sort()"),
-    ['#case/case-expression-effect','#case/case-online-debate','#case/case-vast-majority','#case/case-word-classes']);
+    readings.map(c=>'#case/'+c.id).sort());
   await click('a[href="#case/case-expression-effect"]');await heading('这些词句');
   assert.equal(await evaluate("document.querySelector('.reading mark').textContent"),focus);
   assert.equal(await evaluate("document.querySelectorAll('.reading mark').length"),1);
@@ -79,7 +81,8 @@ try{
   assert.equal(await evaluate("[...document.querySelectorAll('.word-layer .piece-text')].map(x=>x.textContent).join(' ')"),focus);
   assert.equal(await evaluate("document.querySelector('.comparisons').open"),false);
   await click('.comparisons summary');
-  assert.equal(await evaluate("document.querySelectorAll('.comparisons details').length"),4);
+  assert.equal(await evaluate("document.querySelectorAll('.comparisons details').length"),
+    cases.filter(c=>c.exampleOf==='case-expression-effect').length);
   await click('.sentence-stage .toggle:nth-child(3)');
   assert(await contains('.restoration',focus+' [land]'));
   await click('.sentence-stage .toggle:nth-child(2)');
@@ -92,8 +95,9 @@ try{
   assert(await contains('.practice-item .small a',focus));
   await click('.practice-item .small a');await heading('这些词句');
   await click('.gap-action a');await heading('省略');
-  assert.equal(await evaluate("document.querySelectorAll('.sentence-card').length"),1);
-  await click('.sentence-card a');await heading('这些词句');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.card-sentence')].map(a=>a.hash).sort()"),
+    readings.filter(c=>c.diagnostics.some(d=>d.node==='syn-vp-ellipsis')).map(c=>'#case/'+c.id).sort());
+  await click('.sentence-card a[href="#case/case-expression-effect"]');await heading('这些词句');
   await click('#gap-syn-vp-ellipsis');
   await evaluate("location.hash='#case/case-ellipsis'");
   await waitFor(()=>evaluate("location.hash==='#case/case-expression-effect'"),'old example link');
@@ -133,6 +137,14 @@ try{
     await evaluate('location.hash='+JSON.stringify(hash));
     await heading(name);
     assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),'320px overflow '+hash);
+  }
+  for(const c of readings.filter(item=>item.focus)){
+    await evaluate('location.hash='+JSON.stringify('#case/'+c.id));
+    await heading(c.title);
+    assert.equal(await evaluate("document.querySelector('.reading mark').textContent"),c.sentence.slice(c.focus.start,c.focus.end));
+    assert.equal(await evaluate("document.querySelector('.reading .passage').textContent"),c.sentence);
+    assert.equal(await evaluate("document.querySelectorAll('.source-line a').length"),c.refs.length);
+    assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),'320px overflow '+c.id);
   }
   await evaluate("location.hash='#node/nonexistent'");await heading('未找到');
   assert.equal(exceptions.length,0,exceptions.join('; '));
