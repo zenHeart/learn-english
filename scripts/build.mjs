@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync,copyFileSync,lstatSync,mkdirSync,rmSync,readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {validate} from './validate.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dist=join(root,'dist');
+const read=(path)=>{const file=join(root,path);if(!lstatSync(file).isFile())throw Error('Not a regular file: '+path);return readFileSync(file,'utf8')};
+const data=JSON.parse(read('knowledge/public.json'));
+console.log('Content:',validate(data));
+const assets=['index.html','styles.css','app.js'];
+for(const name of assets)read('site/'+name);
+rmSync(dist,{recursive:true,force:true});mkdirSync(dist);
+for(const name of assets)copyFileSync(join(root,'site',name),join(dist,name));
+writeFileSync(join(dist,'content.json'),JSON.stringify(data,null,2)+'\n');
+const expected=[...assets,'content.json'].sort();
+if(JSON.stringify(readdirSync(dist).sort())!==JSON.stringify(expected))throw Error('Unexpected artifact contents');
+for(const name of expected)if(!lstatSync(join(dist,name)).isFile())throw Error('Unexpected artifact type');
+console.log('Publication allowlist:',expected.join(', '));

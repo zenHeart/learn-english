@@ -41,3 +41,6 @@ pnpm-debug.log*
 # Cargo (Rust)
 **/target/
 **/Cargo.lock
+
+# Generated public artifact
+/dist/
