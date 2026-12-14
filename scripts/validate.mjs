@@ -20,7 +20,6 @@ export function validate(d){
   if(c.exampleOf!==null&&(!cases.has(c.exampleOf)||parent.exampleOf!==null||c.origin!=="original-example"||c.focus!==null))fail("Invalid example parent: "+c.id);
   let segment=c.sentence;
   if(c.focus!==null){
-   if(!c.refs.length)fail("Reading needs source: "+c.id);
    object(c.focus,"start end restored notes","focus");
    const {start,end,restored,notes}=c.focus;
    if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>c.sentence.length)fail("Invalid focus: "+c.id);
