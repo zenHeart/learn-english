@@ -129,6 +129,16 @@
       "id": "word-classes",
       "title": "Cambridge Grammar Today — Word classes and phrase classes",
       "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-classes-and-phrase-"
+    },
+    {
+      "id": "osmani-writing",
+      "title": "Addy Osmani · Good writing, with or without an agent",
+      "url": "https://x.com/addyosmani/status/2130198795678015606"
+    },
+    {
+      "id": "osmani-reading",
+      "title": "Thread Navigator · 文章转载",
+      "url": "https://threadnavigator.com/thread/2130198795678015606/"
     }
   ],
   "nodes": [
@@ -743,6 +753,132 @@
   "cases": [
     {
       "id": "case-expression-effect",
+      "title": "这些词句为什么读着差一点？",
+      "sentence": "AI can now produce much smoother prose. Yet a few phrases in a polished draft still don't quite land the way they ought to.",
+      "context": "原文大意是，模型写作进步很大，但读者仍能从一些用词和句式中察觉 AI 的痕迹。下面用改写的语境练习这处表达。",
+      "meaning": "可即使稿子已经润色过，有些措辞读起来还是差了那么一点，没那么自然。",
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": [
+        "osmani-writing",
+        "osmani-reading"
+      ],
+      "group": "sentence",
+      "exampleOf": null,
+      "focus": {
+        "start": 84,
+        "end": 122,
+        "restored": "land",
+        "notes": [
+          {
+            "node": "lex-land-effect",
+            "text": "先只读 phrases land，主语是措辞，land 说的是它们在读者心里产生了怎样的效果。笑话讲得好能逗笑人，用词选得好能让人读着自然、贴切，这两种效果都可以用 land 来说。"
+          },
+          {
+            "node": "syn-vp-ellipsis",
+            "text": "把前面出现过的 land 补回去，读成 they ought to [land]。英语可以省去容易从上文恢复的动词短语，留下 to。方括号里的词是阅读时补出的。"
+          },
+          {
+            "node": "syn-the-way",
+            "text": "把 the way they ought to [land] 连起来读，意思是“按这些表达本该起作用的方式”。the way 把实际读感和理想读感放到一起比较。"
+          },
+          {
+            "node": "sem-ought-to",
+            "text": "they 指改写句中的 a few phrases，也就是原文提到的用词和句式。这里的 ought to 说的是理想情况下这些表达应该有什么效果。"
+          },
+          {
+            "node": "sem-not-quite",
+            "text": "把缩写拆开，do not quite land 里的 not 和 quite 要一起读。“没完全达到”给评价留有余地，单凭它不能推断完全无效。"
+          },
+          {
+            "node": "prag-expected-effect",
+            "text": "前文承认 AI 写作进步很大，随后转向读者仍能察觉的痕迹。结合这个转折，差的那一点就是人写出来的自然感。语法正确的句子也可能读着别扭。"
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "node": "lex-land-effect",
+          "question": "读到 land，能说出是什么在起作用吗？"
+        },
+        {
+          "node": "syn-vp-ellipsis",
+          "question": "读到 to 时，还在等下一个动词吗？"
+        },
+        {
+          "node": "syn-the-way",
+          "question": "the way 后面给出了什么比较标准？"
+        },
+        {
+          "node": "sem-ought-to",
+          "question": "这些词句也能有“义务”吗？"
+        },
+        {
+          "node": "sem-not-quite",
+          "question": "作者觉得这些表达完全没用，还是读着差一点？"
+        },
+        {
+          "node": "prag-expected-effect",
+          "question": "这里的“应有效果”具体指什么？"
+        }
+      ],
+      "annotations": [
+        {
+          "start": 0,
+          "end": 11,
+          "label": "差一点",
+          "node": "sem-not-quite"
+        },
+        {
+          "start": 12,
+          "end": 16,
+          "label": "产生效果",
+          "node": "lex-land-effect"
+        },
+        {
+          "start": 17,
+          "end": 24,
+          "label": "引出标准",
+          "node": "syn-the-way"
+        },
+        {
+          "start": 25,
+          "end": 29,
+          "label": "这些措辞",
+          "node": "prag-expected-effect"
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "label": "本应",
+          "node": "sem-ought-to"
+        }
+      ],
+      "structure": [
+        {
+          "start": 0,
+          "end": 16,
+          "label": "实际读感"
+        },
+        {
+          "start": 17,
+          "end": 38,
+          "label": "预期读感"
+        }
+      ],
+      "exercise": {
+        "prompt": "The closing lines don’t quite land the way they ought to. 如果把最后省去的动词补回来，应该选哪一个？",
+        "options": [
+          "read",
+          "land",
+          "ought"
+        ],
+        "answer": 1,
+        "explanation": "they 指结尾那几句话。前面说实际效果，后面说本应有的效果，两处用的都是 land。"
+      }
+    },
+    {
+      "id": "case-jokes",
       "title": "认识单词却读不懂表达效果",
       "sentence": "The jokes don't quite land the way they ought to.",
       "meaning": "这些笑话的效果没有完全达到应有的水平。",
@@ -829,7 +965,9 @@
           "end": 48,
           "label": "预期方式"
         }
-      ]
+      ],
+      "exampleOf": "case-expression-effect",
+      "focus": null
     },
     {
       "id": "case-expected-way",
@@ -891,7 +1029,9 @@
           "end": 44,
           "label": "预期方式"
         }
-      ]
+      ],
+      "exampleOf": "case-expression-effect",
+      "focus": null
     },
     {
       "id": "case-partial-negation",
@@ -943,7 +1083,9 @@
           "end": 34,
           "label": "原因从句"
         }
-      ]
+      ],
+      "exampleOf": "case-expression-effect",
+      "focus": null
     },
     {
       "id": "case-ellipsis",
@@ -1009,7 +1151,9 @@
           "end": 47,
           "label": "预期方式"
         }
-      ]
+      ],
+      "exampleOf": "case-expression-effect",
+      "focus": null
     },
     {
       "id": "case-online-debate",
@@ -1092,7 +1236,9 @@
           "end": 140,
           "label": "并列结果"
         }
-      ]
+      ],
+      "exampleOf": null,
+      "focus": null
     },
     {
       "id": "case-vast-majority",
@@ -1160,7 +1306,9 @@
           "end": 67,
           "label": "方式"
         }
-      ]
+      ],
+      "exampleOf": null,
+      "focus": null
     },
     {
       "id": "case-word-classes",
@@ -1319,7 +1467,9 @@
           "end": 76,
           "label": "状态"
         }
-      ]
+      ],
+      "exampleOf": null,
+      "focus": null
     }
   ]
 }
