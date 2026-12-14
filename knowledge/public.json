@@ -1,0 +1,783 @@
+{
+  "version": 1,
+  "domains": [
+    {
+      "id": "sound",
+      "title": "语音与音系",
+      "en": "Phonetics & phonology",
+      "description": "音素、重音、连读、语调"
+    },
+    {
+      "id": "morphology",
+      "title": "形态学",
+      "en": "Morphology",
+      "description": "屈折、派生、词根词缀"
+    },
+    {
+      "id": "lexis",
+      "title": "词汇与短语",
+      "en": "Lexis & phraseology",
+      "description": "多义、搭配、习语、词汇模式"
+    },
+    {
+      "id": "syntax",
+      "title": "句法与构式",
+      "en": "Syntax & constructions",
+      "description": "词序、从句、构式、省略"
+    },
+    {
+      "id": "semantics",
+      "title": "语义学",
+      "en": "Semantics",
+      "description": "程度、否定、情态、隐喻、指代"
+    },
+    {
+      "id": "pragmatics",
+      "title": "语用与社会语言学",
+      "en": "Pragmatics & sociolinguistics",
+      "description": "语境推断、言外之意、语域"
+    },
+    {
+      "id": "discourse",
+      "title": "篇章与话语",
+      "en": "Discourse",
+      "description": "衔接、信息结构、篇章组织"
+    }
+  ],
+  "sources": [
+    {
+      "id": "land",
+      "title": "Cambridge Dictionary — land (succeed)",
+      "url": "https://dictionary.cambridge.org/dictionary/english/land"
+    },
+    {
+      "id": "quite",
+      "title": "Cambridge English Grammar Today — quite",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/quite"
+    },
+    {
+      "id": "way",
+      "title": "Cambridge Dictionary — way (manner)",
+      "url": "https://dictionary.cambridge.org/dictionary/english/way"
+    },
+    {
+      "id": "ought",
+      "title": "Cambridge English Grammar Today — ought to",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/ought-to"
+    },
+    {
+      "id": "ellipsis",
+      "title": "Cambridge English Grammar Today — ellipsis",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/ellipsis"
+    },
+    {
+      "id": "construction",
+      "title": "Construction Grammar — Cambridge, 2022",
+      "url": "https://doi.org/10.1017/9781139004213"
+    },
+    {
+      "id": "cefr",
+      "title": "Council of Europe — CEFR companion volume",
+      "url": "https://book.coe.int/en/education-and-modern-languages/8150-common-european-framework-of-reference-for-languages-learning-teaching-assessment-companion-volume.html"
+    },
+    {
+      "id": "retrieval",
+      "title": "Adult L2 vocabulary training: review (2020)",
+      "url": "https://doi.org/10.1017/S0272263119000500"
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing in L2 vocabulary learning (2015)",
+      "url": "https://doi.org/10.1017/S0272263114000825"
+    },
+    {
+      "id": "noticing",
+      "title": "Noticing — Cambridge, 2026",
+      "url": "https://doi.org/10.1017/9781009834650.012"
+    },
+    {
+      "id": "majority",
+      "title": "Cambridge Dictionary — majority",
+      "url": "https://dictionary.cambridge.org/dictionary/english/majority"
+    },
+    {
+      "id": "wit",
+      "title": "Cambridge Dictionary — wit",
+      "url": "https://dictionary.cambridge.org/dictionary/english/wit"
+    },
+    {
+      "id": "display",
+      "title": "Cambridge Dictionary — display",
+      "url": "https://dictionary.cambridge.org/dictionary/english/display"
+    },
+    {
+      "id": "destructive",
+      "title": "Cambridge Dictionary — destructive",
+      "url": "https://dictionary.cambridge.org/dictionary/english/destructive"
+    },
+    {
+      "id": "fashion",
+      "title": "Cambridge Dictionary — fashion",
+      "url": "https://dictionary.cambridge.org/dictionary/english/fashion"
+    },
+    {
+      "id": "rosen-arguments",
+      "title": "Liam Rosen — Beginner’s Guide to Arguing Constructively",
+      "url": "https://liamrosen.com/arguments"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lex-land-effect",
+      "domain": "lexis",
+      "title": "land：达到预期效果",
+      "form": "[message / joke / line] + land (+ well / with an audience)",
+      "meaning": "言语、笑话或表达产生预期反应；奏效。",
+      "explanation": "land 也表示到达地面。在表达效果的语境中，它可以是不及物动词，描述表达在接收者那里是否奏效。把到达目标作为理解隐喻的辅助，不必假定它是唯一的词源解释。",
+      "constraint": "这一义项通常要求语境涉及效果或受众反应；land a job 属于另一个及物用法。",
+      "contrast": "The plane landed. 是物理着陆；The ending landed. 是结尾奏效。",
+      "examples": [
+        {
+          "en": "The opening joke landed well.",
+          "zh": "开场笑话效果很好。"
+        },
+        {
+          "en": "The closing line didn't land.",
+          "zh": "结束语没达到预期效果。"
+        },
+        {
+          "en": "The plane landed safely.",
+          "zh": "飞机安全着陆。"
+        }
+      ],
+      "related": [
+        "sem-not-quite",
+        "prag-expected-effect"
+      ],
+      "refs": [
+        "land"
+      ],
+      "exercise": {
+        "prompt": "The apology didn't land with the audience. 最自然的含义是什么？",
+        "options": [
+          "道歉没有到达某个地点",
+          "道歉没有产生预期反应",
+          "听众没有听到任何声音"
+        ],
+        "answer": 1,
+        "explanation": "with the audience 提供受众语境；land 表达效果，不是物理位置。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "sem-not-quite",
+      "domain": "semantics",
+      "title": "not quite：未完全达到",
+      "form": "not quite + predicate / phrase",
+      "meaning": "没有完全达到某种状态、程度或预期。",
+      "explanation": "quite 在肯定句中受搭配和语境影响；not quite 通常表达不完全。否定的范围包含 quite，常用于保留部分肯定或委婉指出偏差。",
+      "constraint": "不保证一定接近成功；真实程度需要语境。不能把肯定的 quite 固定翻译成‘很’。",
+      "contrast": "It doesn't work at all. 完全不奏效；It doesn't quite work. 效果不完全理想。",
+      "examples": [
+        {
+          "en": "The explanation doesn't quite make sense.",
+          "zh": "解释不太说得通。"
+        },
+        {
+          "en": "The answer is not quite right.",
+          "zh": "答案不完全正确。"
+        },
+        {
+          "en": "That's not quite what I meant.",
+          "zh": "那并不完全是我的意思。"
+        }
+      ],
+      "related": [
+        "lex-land-effect",
+        "prag-expected-effect"
+      ],
+      "refs": [
+        "quite"
+      ],
+      "exercise": {
+        "prompt": "The new ending doesn't quite work. 这句话是否断言结尾完全无效？",
+        "options": [
+          "是，完全无效",
+          "否，只说明没有完全达到预期",
+          "是，结尾不存在"
+        ],
+        "answer": 1,
+        "explanation": "not quite 通常表示不完全；是否有部分效果仍需看语境。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "syn-the-way",
+      "domain": "syntax",
+      "title": "the way + 从句：方式与状态",
+      "form": "S + V + the way (that) + clause",
+      "meaning": "以从句描述的方式发生；按照某种方式或状态。",
+      "explanation": "在 It works the way I expected 中，the way 后面的从句描述工作方式。常见功能相当于 in the way that 或 as，但替换并非在所有结构中都等价。",
+      "constraint": "the way 也可以作名词短语，如 I like the way you think。不要把不同句法功能强行合并；the way how 通常不是这里所需的结构。",
+      "contrast": "the way to the station 是路线；the way it works 是它运行的方式。",
+      "examples": [
+        {
+          "en": "Do it the way I showed you.",
+          "zh": "按我示范的方式做。"
+        },
+        {
+          "en": "Things didn't go the way we hoped they would.",
+          "zh": "事情没有如我们希望的那样发展。"
+        },
+        {
+          "en": "I like the way you explain things.",
+          "zh": "我喜欢你解释事物的方式。"
+        }
+      ],
+      "related": [
+        "syn-vp-ellipsis",
+        "sem-ought-to"
+      ],
+      "refs": [
+        "way",
+        "construction"
+      ],
+      "exercise": {
+        "prompt": "The plan unfolded the way we had hoped. the way 在这里表达什么？",
+        "options": [
+          "地点",
+          "发展方式或状态",
+          "时间长度"
+        ],
+        "answer": 1,
+        "explanation": "从句 we had hoped 描述预期的发展方式或状态。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "sem-ought-to",
+      "domain": "semantics",
+      "title": "ought to：应然与预期",
+      "form": "S + ought to + base verb",
+      "meaning": "理想状态、义务建议或合理预期；具体解释由语境确定。",
+      "explanation": "ought to 是半情态动词，与 should 意义接近，较少使用且较正式。在评价某个表达时，它可指本应实现的理想效果，而非道德义务。",
+      "constraint": "否定常用 ought not to 或 should not；不能与另一个情态动词直接叠加。",
+      "contrast": "You ought to apologize. 是建议；The parcel ought to arrive soon. 是合理预期。",
+      "examples": [
+        {
+          "en": "The system ought to respond immediately.",
+          "zh": "系统理应立即响应。"
+        },
+        {
+          "en": "The room ought to be quiet by now.",
+          "zh": "房间现在应该已经安静了。"
+        },
+        {
+          "en": "We ought to check the result.",
+          "zh": "我们应该检查结果。"
+        }
+      ],
+      "related": [
+        "syn-vp-ellipsis",
+        "syn-the-way",
+        "prag-expected-effect"
+      ],
+      "refs": [
+        "ought"
+      ],
+      "exercise": {
+        "prompt": "The tool ought to work now. 最可能表示什么？",
+        "options": [
+          "工具被要求承担道德义务",
+          "根据情况，工具现在理应可以工作",
+          "工具已经确定损坏"
+        ],
+        "answer": 1,
+        "explanation": "这里是合理预期或应然状态，不能单凭句子断言一定正常。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "syn-vp-ellipsis",
+      "domain": "syntax",
+      "title": "Verb phrase ellipsis：动词短语省略",
+      "form": "auxiliary / modal / infinitival to + [recoverable VP]",
+      "meaning": "省去可由上下文恢复的动词短语。",
+      "explanation": "重复的谓词在上下文明确时可以不出现。They ought to 在对应语境中可恢复为 they ought to land。英语中的不同省略结构各有许可条件。",
+      "constraint": "不是任意删除动词；必须具有合适的句法许可及可恢复的先行内容。完整恢复有时需要调整时态、人称等。",
+      "contrast": "I want to [leave]. 和 I can [leave]. 都有可恢复的内容，但前者保留不定式 to，后者保留情态助动词。",
+      "examples": [
+        {
+          "en": "I didn't finish the task, but I should have.",
+          "zh": "我没完成任务，但本应该完成。"
+        },
+        {
+          "en": "She wants to join, and I do too.",
+          "zh": "她想加入，我也想。"
+        },
+        {
+          "en": "The device works the way it ought to.",
+          "zh": "设备按应有的方式运行。"
+        }
+      ],
+      "related": [
+        "syn-the-way",
+        "sem-ought-to"
+      ],
+      "refs": [
+        "ellipsis"
+      ],
+      "exercise": {
+        "prompt": "The lights don't turn on the way they used to. 句末 used to 之后省略了什么？",
+        "options": [
+          "the lights",
+          "turn on",
+          "the way"
+        ],
+        "answer": 1,
+        "explanation": "从前面的 turn on 恢复语义：they used to turn on。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "prag-expected-effect",
+      "domain": "pragmatics",
+      "title": "语境推断：表达效果与预期",
+      "form": "evaluation + context-dependent standard",
+      "meaning": "结合对象、目的与受众推断评价所依据的标准。",
+      "explanation": "句子可以只说实际效果不符合预期，而不明说该预期是什么。在笑话中可能是引人发笑；在道歉中可能是被接受；在写作中可能是自然、准确或有感染力。",
+      "constraint": "推断应基于上下文而非臆测；不确定时保留多个可能解释。语义和语用相互作用，本分类只是知识导航。",
+      "contrast": "The joke didn't land. 评价幽默效果；The request didn't land well. 可能评价受众接受度。",
+      "examples": [
+        {
+          "en": "The warning was clear, but it didn't land.",
+          "zh": "警告很清楚，但未产生预期反应。"
+        },
+        {
+          "en": "The praise sounded sincere, yet it felt out of place.",
+          "zh": "赞扬听起来真诚，却不太合时宜。"
+        }
+      ],
+      "related": [
+        "lex-land-effect",
+        "sem-not-quite",
+        "sem-ought-to"
+      ],
+      "refs": [
+        "land",
+        "cefr"
+      ],
+      "exercise": {
+        "prompt": "In a wedding speech, a joke didn't land. 缺少更多上下文时，哪个解释最稳妥？",
+        "options": [
+          "它没有引发预期的反应",
+          "它一定冒犯了所有人",
+          "发言者没有讲出这个笑话"
+        ],
+        "answer": 0,
+        "explanation": "反应不理想是句子支持的推断；具体反应与原因需要额外证据。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "lex-majority",
+      "domain": "lexis",
+      "title": "majority / the vast majority of：大多数与绝大多数",
+      "form": "the majority of / the vast majority of + plural noun",
+      "meaning": "指一个群体中超过一半或占明显大部分的成员；vast 加强“大部分”的程度，但不是精确比例。",
+      "explanation": "majority 的核心是相对于整体的较大部分，通常可理解为超过一半；the vast majority 强调比例非常大。句子中的 people on earth 是泛指群体，不能仅凭这个搭配推断统计事实。",
+      "constraint": "majority 也可指选举中的多数票差或法律上的成年状态；vast majority 仍不等于 all。",
+      "contrast": "The majority agreed. 表示多数同意；The vast majority agreed. 强调绝大多数同意；Everyone agreed. 才是全称断言。",
+      "examples": [
+        {
+          "en": "The majority of students finished the task.",
+          "zh": "大多数学生完成了任务。"
+        },
+        {
+          "en": "The vast majority of the responses were constructive.",
+          "zh": "绝大多数回复是建设性的。"
+        }
+      ],
+      "related": [
+        "prag-generalization"
+      ],
+      "refs": [
+        "majority"
+      ],
+      "exercise": {
+        "prompt": "The vast majority of the team supported the change. 这句话是否等于每个人都支持？",
+        "options": [
+          "是，每个人都支持",
+          "否，只说明绝大多数支持，仍可能有少数不同意",
+          "无法判断 team 是什么"
+        ],
+        "answer": 1,
+        "explanation": "vast majority 强调比例很大，但没有表达 all。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "lex-wit-battle",
+      "domain": "lexis",
+      "title": "a battle of wits：智力较量的隐喻",
+      "form": "a battle of wits",
+      "meaning": "把交流或竞争描述成双方运用机智、知识或言辞互相较量。",
+      "explanation": "battle 在这里不是实际战斗；wits 是机智和思考能力。这个固定搭配把辩论构造成竞争场景，可能暗示胜负和对抗。",
+      "constraint": "语境可以是幽默或批评；使用该搭配不证明参与者真的敌对，也不要求存在正式赢家。",
+      "contrast": "a battle of wits 是言语或智力较量；a physical battle 指实际冲突。",
+      "examples": [
+        {
+          "en": "The interview became a friendly battle of wits.",
+          "zh": "面试变成了一场友好的智力较量。"
+        },
+        {
+          "en": "Their exchange was more a battle of wits than an argument.",
+          "zh": "他们的交锋更像智力较量，而不是争吵。"
+        }
+      ],
+      "related": [
+        "prag-generalization"
+      ],
+      "refs": [
+        "wit"
+      ],
+      "exercise": {
+        "prompt": "The debate felt like a battle of wits. 最稳妥的理解是什么？",
+        "options": [
+          "辩论现场发生了身体冲突",
+          "辩论被描述为机智和思考能力的较量",
+          "辩论一定有正式比赛冠军"
+        ],
+        "answer": 1,
+        "explanation": "battle of wits 是隐喻性搭配，突出言语和智力的竞争。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "prag-ego-display",
+      "domain": "pragmatics",
+      "title": "put egos on display：把自我和优越感公开展示",
+      "form": "put / be put + something on display",
+      "meaning": "使某种特质或情绪被公开看见；在 ego 的搭配中，常指参与者展示自我、地位或优越感。",
+      "explanation": "display 可以表示展示感情或特质。egos 是对自我重要性、地位或优越感的概括，不等于临床诊断。被动式 are put on display 说明这些特质在互动中显露出来。",
+      "constraint": "具体语气依上下文而定；句子可能是批评，也可能只是描述公开表现。不能由 ego 直接推断某人的人格。",
+      "contrast": "display a painting 是展示物品；put egos on display 是比喻性地公开展示自我。",
+      "examples": [
+        {
+          "en": "The interview put both candidates’ egos on display.",
+          "zh": "这场采访让两位候选人的自我表现都显露出来。"
+        },
+        {
+          "en": "The discussion became a display of confidence, not evidence.",
+          "zh": "讨论变成了自信的展示，而不是证据的展示。"
+        }
+      ],
+      "related": [
+        "lex-wit-battle",
+        "prag-generalization"
+      ],
+      "refs": [
+        "display"
+      ],
+      "exercise": {
+        "prompt": "Their egos were put on display. 这句话直接说明什么？",
+        "options": [
+          "他们接受了心理诊断",
+          "他们的自我表现或优越感在公开互动中显露出来",
+          "他们站在展览柜里"
+        ],
+        "answer": 1,
+        "explanation": "put something on display 在这里是比喻用法，表示公开显露。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "lex-destructive-fashion",
+      "domain": "lexis",
+      "title": "in a destructive fashion：以破坏性的方式",
+      "form": "in a/an + adjective + fashion",
+      "meaning": "fashion 在这里表示方式；destructive 描述造成损害或使交流失去建设性的性质。",
+      "explanation": "in a ... fashion 是较正式的“以某种方式”表达。destructive 修饰这种方式，说明行为可能伤害讨论或关系；它没有单独说明具体行为、动机或结果。",
+      "constraint": "destructive 的判断需要语境和证据；不要把一句概括性表达当作对所有人的事实统计。fashion 也可以指时尚，需看结构。",
+      "contrast": "in a constructive fashion 是以建设性的方式；fashion design 中的 fashion 是时尚，不是方式。",
+      "examples": [
+        {
+          "en": "They challenged the proposal in a constructive fashion.",
+          "zh": "他们以建设性的方式质疑提案。"
+        },
+        {
+          "en": "The comments were delivered in a destructive fashion.",
+          "zh": "这些评论以破坏性的方式表达出来。"
+        }
+      ],
+      "related": [
+        "lex-majority",
+        "prag-generalization"
+      ],
+      "refs": [
+        "destructive",
+        "fashion"
+      ],
+      "exercise": {
+        "prompt": "argue in a destructive fashion 中 fashion 表达什么？",
+        "options": [
+          "时尚潮流",
+          "方式或做事的风格",
+          "一件衣服"
+        ],
+        "answer": 1,
+        "explanation": "in a/an + adjective + fashion 是正式的方式表达。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "prag-generalization",
+      "domain": "pragmatics",
+      "title": "泛化表达与证据边界",
+      "form": "general statement about a group",
+      "meaning": "对群体或现象作概括时，范围词、语境和证据共同决定断言强度。",
+      "explanation": "the vast majority、often、can 等词都限制断言范围；一个教学句可以展示语言形式，却不能自动成为关于现实世界的统计证据。阅读时要区分句子表达的观点和已核验的事实。",
+      "constraint": "没有来源和数据时，不应把群体概括当作经验事实，也不应根据例句推断个人或群体特征。",
+      "contrast": "A majority of respondents chose A 是带调查范围的描述；People always choose A 是无依据的全称断言。",
+      "examples": [
+        {
+          "en": "Many readers found the explanation useful.",
+          "zh": "许多读者认为这个解释有帮助。"
+        },
+        {
+          "en": "The example illustrates a pattern; it does not prove a population claim.",
+          "zh": "这个例子说明一种模式，但不能证明群体事实。"
+        }
+      ],
+      "related": [
+        "lex-majority",
+        "lex-destructive-fashion"
+      ],
+      "refs": [
+        "majority",
+        "cefr"
+      ],
+      "exercise": {
+        "prompt": "如何阅读“the vast majority of people ...”这类教学句？",
+        "options": [
+          "把它当作已经核验的全球统计",
+          "识别 vast majority 的范围，同时把句子观点与事实证据分开",
+          "把 vast majority 翻译成 everyone"
+        ],
+        "answer": 1,
+        "explanation": "语言练习可以保留句子，但现实断言仍需要独立来源。"
+      },
+      "visibility": "public"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-expression-effect",
+      "title": "认识单词却读不懂表达效果",
+      "sentence": "The jokes don't quite land the way they ought to.",
+      "meaning": "这些笑话的效果没有完全达到应有的水平。",
+      "context": "原创教学例句：评论喜剧作品的表达效果。",
+      "diagnostics": [
+        {
+          "node": "lex-land-effect",
+          "question": "land 在此是否表示物理着陆？"
+        },
+        {
+          "node": "sem-not-quite",
+          "question": "否定是否等于完全失败？"
+        },
+        {
+          "node": "syn-the-way",
+          "question": "the way 后面的从句描述什么？"
+        },
+        {
+          "node": "sem-ought-to",
+          "question": "ought to 指义务还是应有状态？"
+        },
+        {
+          "node": "syn-vp-ellipsis",
+          "question": "句末 to 后面恢复什么谓词？"
+        },
+        {
+          "node": "prag-expected-effect",
+          "question": "该语境下预期效果可能是什么？"
+        }
+      ],
+      "exercise": {
+        "prompt": "换一个语境：The revised interface doesn't quite work the way it ought to. 最恰当的解释？",
+        "options": [
+          "修订后的界面完全不存在",
+          "修订后的界面没有完全按应有方式运行",
+          "修订后的界面一定存在网络故障"
+        ],
+        "answer": 1,
+        "explanation": "将 not quite、the way、ought to 和省略迁移到软件语境。句子没有说明故障原因。"
+      },
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": []
+    },
+    {
+      "id": "case-expected-way",
+      "title": "方式从句和预期",
+      "sentence": "Things didn't go the way we hoped they would.",
+      "meaning": "事情没有按照我们希望的方式发展。",
+      "context": "原创教学例句：评价某次计划的结果。",
+      "diagnostics": [
+        {
+          "node": "syn-the-way",
+          "question": "从句描述何种预期？"
+        },
+        {
+          "node": "syn-vp-ellipsis",
+          "question": "would 后面省略了什么动词？"
+        }
+      ],
+      "exercise": {
+        "prompt": "The rehearsal went the way we expected. 句子说明什么？",
+        "options": [
+          "排练按预期发展",
+          "排练取消了",
+          "排练在路上举行"
+        ],
+        "answer": 0,
+        "explanation": "the way we expected 描述发展方式。"
+      },
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": []
+    },
+    {
+      "id": "case-partial-negation",
+      "title": "不完全理解与委婉否定",
+      "sentence": "I don't quite see why that matters.",
+      "meaning": "我还不太明白那为什么重要。",
+      "context": "原创教学例句：讨论一个观点时表达疑惑。",
+      "diagnostics": [
+        {
+          "node": "sem-not-quite",
+          "question": "说话者是否声称毫无理解？"
+        }
+      ],
+      "exercise": {
+        "prompt": "That's not quite what I had in mind. 更稳妥的理解？",
+        "options": [
+          "完全符合想法",
+          "并不完全符合原先想法",
+          "说话者没有任何想法"
+        ],
+        "answer": 1,
+        "explanation": "not quite 保留程度差异，不能推断完全无关。"
+      },
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": []
+    },
+    {
+      "id": "case-ellipsis",
+      "title": "识别没有写出的谓词",
+      "sentence": "The new filter doesn't behave the way it should.",
+      "meaning": "新过滤器没有按应有的方式工作。",
+      "context": "原创教学例句：描述功能表现。",
+      "diagnostics": [
+        {
+          "node": "syn-the-way",
+          "question": "the way 如何连接两个部分？"
+        },
+        {
+          "node": "syn-vp-ellipsis",
+          "question": "should 后面的谓词是什么？"
+        },
+        {
+          "node": "sem-ought-to",
+          "question": "should 在这里表达何种标准？"
+        }
+      ],
+      "exercise": {
+        "prompt": "The app loads faster than it used to. 被省略的主要动词是什么？",
+        "options": [
+          "load",
+          "use",
+          "app"
+        ],
+        "answer": 0,
+        "explanation": "used to load；比较结构中的谓词可由前文恢复。"
+      },
+      "origin": "original-example",
+      "visibility": "public",
+      "refs": []
+    },
+    {
+      "id": "case-online-debate",
+      "title": "辩论、机智与公开展示",
+      "sentence": "Debates, especially in online spaces, are viewed as a battle of the wits in which egos are put on display and there can be only one \"winner\".",
+      "meaning": "这句话把辩论描述成一种机智较量，并说参与者的自我表现会被公开展示；“只能有一个赢家”强化了对抗性的框架。",
+      "context": "Liam Rosen 文章中的短引文，用于分析隐喻、被动式和概括性表达；这是作者的观点，不是对所有线上讨论的事实判定。",
+      "diagnostics": [
+        {
+          "node": "lex-wit-battle",
+          "question": "battle of the wits 是实际战斗还是智力较量的隐喻？"
+        },
+        {
+          "node": "prag-ego-display",
+          "question": "egos are put on display 表示什么被公开显露？"
+        },
+        {
+          "node": "prag-generalization",
+          "question": "especially、are viewed as 和 there can be only one 如何限制或强化断言？"
+        }
+      ],
+      "exercise": {
+        "prompt": "A panel discussion became a battle of wits, but the participants kept their egos off display. 最稳妥的理解是什么？",
+        "options": [
+          "讨论被描述为智力较量，但没有公开展示自我",
+          "讨论发生了身体战斗",
+          "每场讨论都必然只有一个赢家"
+        ],
+        "answer": 0,
+        "explanation": "battle of wits 是隐喻；but 后面的分句否定了公开展示 ego，不能推出身体冲突或必有赢家。"
+      },
+      "origin": "attributed-quotation",
+      "visibility": "public",
+      "refs": [
+        "rosen-arguments"
+      ]
+    },
+    {
+      "id": "case-vast-majority",
+      "title": "the vast majority of 与方式表达",
+      "sentence": "the vast majority of people on earth argue in a destructive fashion.",
+      "meaning": "句子声称“地球上绝大多数人以破坏性的方式争论”；其中 vast majority 表示很大的比例，in a destructive fashion 表示方式。",
+      "context": "Liam Rosen 文章中的短引文，用于拆解搭配和讨论概括性陈述的证据边界；不将其当作已核验的全球统计。",
+      "diagnostics": [
+        {
+          "node": "lex-majority",
+          "question": "vast majority 是否等于 every person？"
+        },
+        {
+          "node": "lex-destructive-fashion",
+          "question": "in a destructive fashion 中 fashion 表示时尚还是方式？"
+        },
+        {
+          "node": "prag-generalization",
+          "question": "如何区分语言例句与需要证据支持的全球性事实？"
+        }
+      ],
+      "exercise": {
+        "prompt": "The vast majority of the draft replies used a neutral tone. 最稳妥的理解是什么？",
+        "options": [
+          "草稿回复中绝大多数使用中性语气，但并非全部",
+          "所有人都以中性语气回复",
+          "vast majority 等于恰好一半"
+        ],
+        "answer": 0,
+        "explanation": "vast majority 指很大比例；the draft replies 明确限定讨论范围。"
+      },
+      "origin": "attributed-quotation",
+      "visibility": "public",
+      "refs": [
+        "rosen-arguments"
+      ]
+    }
+  ]
+}

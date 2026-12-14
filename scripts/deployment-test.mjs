@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {inspect,assertReady,DOMAIN,DNS_TARGET} from './check-pages.mjs';
+import {verify} from './verify-deployment.mjs';
+const repo='zenHeart/learn-english';
+const ready=await inspect({token:'dummy',repository:repo,fetcher:async()=>new Response(JSON.stringify({build_type:'workflow',cname:DOMAIN,https_enforced:true})),cnameResolver:async()=>[DNS_TARGET+'.'],nsResolver:async()=>['ns.example.invalid']});
+assertReady(ready,{requireHttps:true});
+for(const key of ['workflow','domainBound','cnameCorrect','httpsEnforced'])assert.throws(()=>assertReady({...ready,[key]:false},{requireHttps:true}));
+assert.throws(()=>assertReady({...ready,httpStatus:404}));
+const unavailable=await inspect({token:'dummy',repository:repo,fetcher:async()=>new Response('',{status:404}),cnameResolver:async()=>{throw Object.assign(Error('missing'),{code:'ENOTFOUND'})},nsResolver:async()=>[]});
+assert.equal(unavailable.dnsError,'ENOTFOUND');assert.throws(()=>assertReady(unavailable));
+const readAsset=async()=>Buffer.from('reviewed');
+const fetcher=async url=>['/','/styles.css','/app.js','/content.json'].includes(url.pathname)?new Response('reviewed'):new Response('',{status:404});
+await verify({fetcher,readAsset,revision:'test'});
+await assert.rejects(()=>verify({fetcher:async url=>url.pathname==='/app.js'?new Response('changed'):fetcher(url),readAsset}),/Published bytes differ/);
+await assert.rejects(()=>verify({fetcher:async url=>url.pathname==='/_draft/difficult.md'?new Response('private'):fetcher(url),readAsset}),/Nonpublic path reachable/);
+console.log('Deployment gates: correct domain, HTTPS, DNS, mismatch and private path tests passed.');
