@@ -1,0 +1,145 @@
+{
+  "local_series": "learn-english",
+  "capabilities": [
+    {
+      "id": "grammar-basics",
+      "title": "掌握英文五大基本句型与五种核心时态",
+      "outcome": "能在白纸上写出主谓、主谓宾、主系表、主谓双宾、主谓宾补五种句型的例句各 1 句，并能正确使用一般现在 / 过去 / 将来 / 现在进行 / 现在完成时造出没有时态错误的陈述句"
+    },
+    {
+      "id": "vocabulary-building",
+      "title": "用词根词缀与词族扩展主动词汇",
+      "outcome": "能识别至少 8 个常用前缀（un- / re- / in- / dis- / pre- / non- / over- / under-）和 6 个常见后缀（-tion / -ment / -ful / -less / -ous / -ly），并能用词族法把一个基础词扩展为名词、动词、形容词、副词四到六个相关词"
+    },
+    {
+      "id": "reading-comprehension",
+      "title": "用三遍阅读法与生词猜测技巧读懂陌生短文",
+      "outcome": "能在 5 分钟内读完一篇 300 词的英文短文（覆盖 5% 生词），写出主旨句、标出 5 处生词猜测依据、还原作者论证结构，并答对至少 4 道四类阅读理解题"
+    },
+    {
+      "id": "writing-composition",
+      "title": "用三段式骨架写出 80–150 词的清晰段落",
+      "outcome": "能在 30 分钟内按「主题句 + 3–4 句支撑句 + 结尾句」结构写出 80–150 词的段落，正确使用至少 6 种衔接词，并在终稿自查中通过时态、拼写、冠词、主谓一致四项核心语法检查"
+    },
+    {
+      "id": "listening-speaking",
+      "title": "在时间压力下听懂日常英文并组织口头表达",
+      "outcome": "能用预测、抓关键词、推断态度三个策略听懂 2 分钟以内的日常英文音频，并能按「思考 → 关键词 → 完整句」三步法对日常话题组织 30–60 秒的口头回答，覆盖请求、建议、抱怨、道歉、感谢五类功能语言"
+    },
+    {
+      "id": "capstone-essay",
+      "title": "独立完成一篇 200–300 词的命题英语短文",
+      "outcome": "能在 60 分钟内按列提纲 → 写初稿 → 修改三步流程独立完成 200–300 词的议论、说明、描写三类任一命题短文，正确率 ≥90%，并能把同一主题改写为博客口语风与正式说明风两种风格"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cambridge-dictionary",
+      "url": "https://dictionary.cambridge.org/",
+      "locator": "Dictionary entries / Grammar / About English",
+      "accessed_at": "2026-09-20",
+      "scope": "英文单词释义、词族、搭配、短语动词的权威来源；用于校对词义、词性、典型搭配"
+    },
+    {
+      "id": "bbc-learning-english",
+      "url": "https://www.bbc.co.uk/learningenglish/",
+      "locator": "General English / Everyday English / News English / Pronunciation",
+      "accessed_at": "2026-09-20",
+      "scope": "分级听说训练材料来源；含视频、音频、词汇、语法专题课程，按 CEFR 等级分层"
+    },
+    {
+      "id": "british-council-learnenglish",
+      "url": "https://learnenglish.britishcouncil.org/",
+      "locator": "Grammar / Vocabulary / Skills / Business / Magazine",
+      "accessed_at": "2026-09-20",
+      "scope": "语法点系统讲解、词汇练习、听说读写分级课程；提供 A1–C2 全等级内容"
+    },
+    {
+      "id": "etsu-toefl-writing",
+      "url": "https://www.ets.org/toefl/test-takers/ibt/prepare/writing.html",
+      "locator": "Writing tasks / Independent Writing / Integrated Writing",
+      "accessed_at": "2026-09-20",
+      "scope": "议论文与说明文评分维度、常见任务类型与官方写作示例；用于 capstone 议论 / 说明类任务的评分标准"
+    },
+    {
+      "id": "oxford-owl-grammar",
+      "url": "https://www.oxfordowl.co.uk/for-home/grammar-and-punctuation/",
+      "locator": "Grammar and Punctuation index / Year group guides",
+      "accessed_at": "2026-09-20",
+      "scope": "面向英语母语学习者的语法进阶材料；用作基础语法点（时态、句型、冠词）讲解的参照"
+    }
+  ],
+  "series": [
+    {
+      "id": "learn-english",
+      "repository": "https://example.org/learn-english",
+      "revision": "f3eeee4fd01bbc59386ac28800d4b801d3854795",
+      "entry": "docs/chapters/01-grammar.md",
+      "capability_refs": [
+        "grammar-basics",
+        "vocabulary-building",
+        "reading-comprehension",
+        "writing-composition",
+        "listening-speaking",
+        "capstone-essay"
+      ]
+    }
+  ],
+  "roles": [],
+  "cases": [
+    {
+      "id": "capstone-essay-build",
+      "owner": "learn-english",
+      "title": "独立完成一篇 200–300 词的命题英语短文",
+      "kind": "build",
+      "task": "阅读 docs/chapters/06-capstone.md 的任务描述，按三选一命题（议论：学生是否应被允许在校使用 AI 工具；说明：如何养成坚持一个月的新习惯；描写：对你有重要意义的地点），在 60 分钟内独立完成一篇 200–300 词的英语短文",
+      "constraints": [
+        "不允许直接复制任何章节中的例句作为正文",
+        "字数必须落在 200–300 之间（少于或多于都视为未达标）",
+        "必须包含明确的主题句、3–4 句支撑句、结尾句",
+        "必须使用至少 6 种衔接词且位置正确",
+        "必须至少正确使用一般现在、一般过去、一般将来、现在进行、现在完成五种时态中的 3 种"
+      ],
+      "deliverables": [
+        "docs/chapters/06-capstone.md 内完成的终稿段落",
+        "终稿末尾 30 字的自我评估（最满意的一个衔接词用法 + 一个仍薄弱的语法点）",
+        "同一主题改写为博客口语风与正式说明风两个 60–80 词的对比段落"
+      ],
+      "acceptance": [
+        "字数在 200–300 之间",
+        "主题句、支撑句、结尾句结构完整",
+        "至少 6 种衔接词且用法正确",
+        "时态使用无明显错误且至少使用了 3 种时态",
+        "语法核心项（时态、拼写、冠词、主谓一致）正确率 ≥90%",
+        "两种风格的对比段落体现可辨识的语域差异（口语 vs 正式）"
+      ],
+      "environment": "任意文本编辑器 + 可访问上述 BBC Learning English / Cambridge Dictionary 等参考资源；不依赖打包工具或网络部署",
+      "entry": "docs/chapters/06-capstone.md",
+      "transfer": "把同一篇短文改写为 60 秒口头表达（用第 05 章听说策略），不依赖原文直接讲述",
+      "delayed_check": "一周后给一个新命题（如议论：远程办公是否会取代办公室工作；说明：如何准备一次 15 分钟的技术演讲），在没有提示的情况下用 60 分钟流程重建符合所有验收标准的短文",
+      "provenance": "designed",
+      "verification": "not-run",
+      "capability_refs": [
+        "capstone-essay",
+        "grammar-basics",
+        "vocabulary-building",
+        "reading-comprehension",
+        "writing-composition",
+        "listening-speaking"
+      ],
+      "source_refs": [
+        "bbc-learning-english",
+        "british-council-learnenglish",
+        "etsu-toefl-writing",
+        "cambridge-dictionary"
+      ],
+      "prerequisite_refs": [
+        "grammar-basics",
+        "vocabulary-building",
+        "reading-comprehension",
+        "writing-composition",
+        "listening-speaking"
+      ]
+    }
+  ]
+}

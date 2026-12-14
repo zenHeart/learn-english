@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英语国际音标 (IPA) 交互学习</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .subtitle { color: var(--text-muted); margin-bottom: 24px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab:hover { border-color: var(--primary); }
+    .tab.active { background: var(--primary); border-color: var(--primary); }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .section h2 { font-size: 1.25rem; margin-bottom: 16px; color: var(--primary); }
+    .section h3 { font-size: 1rem; margin: 16px 0 12px; color: var(--text-muted); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { padding: 10px 12px; text-align: left; border: 1px solid var(--border); }
+    th { background: rgba(37,99,235,0.2); color: var(--primary); }
+    .ipa { font-size: 1.25rem; color: var(--success); font-weight: bold; }
+    .word { color: var(--warning); font-family: monospace; }
+    .clickable { cursor: pointer; transition: all 0.2s; }
+    .clickable:hover { background: rgba(37,99,235,0.2); }
+    .err { background: rgba(239,68,68,0.2); border-color: var(--danger); }
+    .ok { background: rgba(16,185,129,0.2); border-color: var(--success); }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .icon.bad { background: var(--danger); color: white; }
+    .icon.good { background: var(--success); color: white; }
+    .content { flex: 1; }
+    .title { font-weight: bold; margin-bottom: 4px; }
+    .desc { color: var(--text-muted); font-size: 0.9rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .mini-card {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .mini-card h4 { color: var(--primary); margin-bottom: 12px; }
+    .mini-table { width: 100%; font-size: 0.9rem; }
+    .mini-table th, .mini-table td { padding: 6px 8px; }
+    .legend { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.v { background: var(--success); }
+    .dot.c { background: var(--primary); }
+    .dot.d { background: var(--secondary); }
+    @media (max-width: 768px) {
+      h1 { font-size: 1.5rem; }
+      table { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>英语国际音标 (IPA) 交互学习</h1>
+  <p class="subtitle">International Phonetic Alphabet — 44个音素完整指南</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">总览</button>
+    <button class="tab" data-tab="vowels">元音</button>
+    <button class="tab" data-tab="consonants">辅音</button>
+    <button class="tab" data-tab="mistakes">中国人难点</button>
+  </div>
+
+  <div id="overview">
+    <div class="section">
+      <h2>什么是 IPA？</h2>
+      <p>IPA (International Phonetic Alphabet) 由国际语音协会于1888年创立，为所有语言提供统一的发音标注系统。</p>
+      <h3>英语 44 个音素</h3>
+      <div class="legend">
+        <div class="legend-item"><span class="dot v"></span> 元音 (20个)</div>
+        <div class="legend-item"><span class="dot c"></span> 辅音 (24个)</div>
+      </div>
+      <table>
+        <tr><th>类型</th><th>数量</th><th>说明</th></tr>
+        <tr><td><span class="ipa">V</span> 元音</td><td>20</td><td>气流通过口腔不受阻碍</td></tr>
+        <tr><td><span class="ipa">C</span> 辅音</td><td>24</td><td>气流通过口腔受阻碍</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>元音分类</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>按舌位前后</h4>
+          <table class="mini-table">
+            <tr><th>类型</th><th>符号</th><th>示例</th></tr>
+            <tr><td>前元音</td><td class="ipa">/i/ /e/ /ae/</td><td class="word">see bed cat</td></tr>
+            <tr><td>中元音</td><td class="ipa">/3/ /@/ /V/</td><td class="word">bird about cup</td></tr>
+            <tr><td>后元音</td><td class="ipa">/u/ /o/ /a/</td><td class="word">blue door car</td></tr>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>按长短</h4>
+          <table class="mini-table">
+            <tr><th>类型</th><th>符号</th><th>示例</th></tr>
+            <tr><td>长元音</td><td class="ipa">/i:/ /u:/ /3:/ /o:/ /a:/</td><td class="word">see blue bird door car</td></tr>
+            <tr><td>短元音</td><td class="ipa">/I/ /U/ /@/ /V/ /ae/ /o/</td><td class="word">sit book about cup cat hot</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vowels" style="display:none">
+    <div class="section">
+      <h2>单元音</h2>
+      <h3>前元音</h3>
+      <table>
+        <tr><th>IPA</th><th>中文近似</th><th>单词</th><th>要点</th></tr>
+        <tr><td class="ipa">/i:/</td><td>衣服的"衣"(长)</td><td class="word">see /si:/</td><td>嘴角向后拉</td></tr>
+        <tr><td class="ipa">/I/</td><td>衣服的"衣"(短)</td><td class="word">sit /sIt/</td><td>放松口腔</td></tr>
+        <tr><td class="ipa">/e/</td><td>愤怒的"诶"</td><td class="word">bed /bed/</td><td>嘴巴微张</td></tr>
+        <tr><td class="ipa">/ae/</td><td>惊讶的"啊"</td><td class="word">cat /kaet/</td><td>嘴巴张大</td></tr>
+      </table>
+      <h3>中元音</h3>
+      <table>
+        <tr><th>IPA</th><th>中文近似</th><th>单词</th><th>要点</th></tr>
+        <tr><td class="ipa">/3:/</td><td>"饿"(长)</td><td class="word">bird /b3:d/</td><td>舌头中部抬起</td></tr>
+        <tr><td class="ipa">/@/</td><td>轻轻一带</td><td class="word">about /@'baut/</td><td>最常见元音</td></tr>
+        <tr><td class="ipa">/V/</td><td>"啊"(短)</td><td class="word">cup /kVp/</td><td>嘴巴微张</td></tr>
+      </table>
+      <h3>后元音</h3>
+      <table>
+        <tr><th>IPA</th><th>中文近似</th><th>单词</th><th>要点</th></tr>
+        <tr><td class="ipa">/u:/</td><td>衣服的"乌"(长)</td><td class="word">blue /blu:/</td><td>嘴唇圆伸</td></tr>
+        <tr><td class="ipa">/U/</td><td>衣服的"乌"(短)</td><td class="word">book /bUk/</td><td>嘴唇微圆</td></tr>
+        <tr><td class="ipa">/o:/</td><td>"哦"(长)</td><td class="word">door /do:/</td><td>嘴巴张圆</td></tr>
+        <tr><td class="ipa">/o/</td><td>"哦"(短)</td><td class="word">hot /hot/</td><td>嘴巴大</td></tr>
+        <tr><td class="ipa">/a:/</td><td>"啊"(长)</td><td class="word">car /ka:/</td><td>嘴巴张大</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>双元音</h2>
+      <p>由一个元音滑向另一个元音，发音时口型变化。</p>
+      <table>
+        <tr><th>IPA</th><th>起始→结束</th><th>单词</th><th>听感</th></tr>
+        <tr><td class="ipa">/eI/</td><td>/e/ → /I/</td><td class="word">day /deI/</td><td>像"呆"</td></tr>
+        <tr><td class="ipa">/aI/</td><td>/a/ → /I/</td><td class="word">my /maI/</td><td>像"迈"</td></tr>
+        <tr><td class="ipa">/oI/</td><td>/o/ → /I/</td><td class="word">boy /boI/</td><td>像"抱衣"</td></tr>
+        <tr><td class="ipa">/au/</td><td>/a/ → /U/</td><td class="word">now /nau/</td><td>像"闹"</td></tr>
+        <tr><td class="ipa">/@U/</td><td>/@/ → /U/</td><td class="word">go /g@U/</td><td>像"够"</td></tr>
+        <tr><td class="ipa">/I@/</td><td>/I/ → /@/</td><td class="word">ear /I@/</td><td>像"衣儿"</td></tr>
+        <tr><td class="ipa">/e@/</td><td>/e/ → /@/</td><td class="word">air /e@/</td><td>像"哎儿"</td></tr>
+        <tr><td class="ipa">/U@/</td><td>/U/ → /@/</td><td class="word">your /jU@/</td><td>像"乌儿"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="consonants" style="display:none">
+    <div class="section">
+      <h2>辅音分类</h2>
+      <h3>爆破音</h3>
+      <table>
+        <tr><th>清/浊</th><th>IPA</th><th>单词</th><th>要点</th></tr>
+        <tr><td>清</td><td class="ipa">/p/</td><td class="word">pen /pen/</td><td>送气强</td></tr>
+        <tr><td>浊</td><td class="ipa">/b/</td><td class="word">bed /bed/</td><td>声带振动</td></tr>
+        <tr><td>清</td><td class="ipa">/t/</td><td class="word">tea /ti:/</td><td>舌尖抵龈</td></tr>
+        <tr><td>浊</td><td class="ipa">/d/</td><td class="word">dog /dog/</td><td>声带振动</td></tr>
+        <tr><td>清</td><td class="ipa">/k/</td><td class="word">cat /kaet/</td><td>舌根抵腭</td></tr>
+        <tr><td>浊</td><td class="ipa">/g/</td><td class="word">go /g@U/</td><td>声带振动</td></tr>
+      </table>
+      <h3>摩擦音</h3>
+      <table>
+        <tr><th>清/浊</th><th>IPA</th><th>单词</th><th>要点</th></tr>
+        <tr><td>清</td><td class="ipa">/f/</td><td class="word">five /faIv/</td><td>上齿咬下唇</td></tr>
+        <tr><td>浊</td><td class="ipa">/v/</td><td class="word">very /'verI/</td><td>上齿咬唇振动</td></tr>
+        <tr><td>清</td><td class="ipa">/T/</td><td class="word">think /TINk/</td><td>舌尖夹齿间</td></tr>
+        <tr><td>浊</td><td class="ipa">/D/</td><td class="word">this /DIs/</td><td>舌尖夹齿振动</td></tr>
+        <tr><td>清</td><td class="ipa">/s/</td><td class="word">see /si:/</td><td>舌尖近龈</td></tr>
+        <tr><td>浊</td><td class="ipa">/z/</td><td class="word">zoo /zu:/</td><td>声带振动</td></tr>
+        <tr><td>清</td><td class="ipa">/S/</td><td class="word">ship /SIp/</td><td>舌身上抬</td></tr>
+        <tr><td>浊</td><td class="ipa">/Z/</td><td class="word">measure</td><td>声带振动</td></tr>
+        <tr><td>清</td><td class="ipa">/h/</td><td class="word">he /hi:/</td><td>气流从喉出</td></tr>
+      </table>
+      <h3>破擦音</h3>
+      <table>
+        <tr><th>清/浊</th><th>IPA</th><th>单词</th><th>要点</th></tr>
+        <tr><td>清</td><td class="ipa">/tS/</td><td class="word">chin /tSIn/</td><td>/t/+/S/ 连读</td></tr>
+        <tr><td>浊</td><td class="ipa">/dZ/</td><td class="word">job /dZob/</td><td>/d/+/Z/ 连读</td></tr>
+      </table>
+      <h3>鼻音</h3>
+      <table>
+        <tr><th>IPA</th><th>单词</th><th>要点</th></tr>
+        <tr><td class="ipa">/m/</td><td class="word">man /maen/</td><td>双唇紧闭，鼻腔</td></tr>
+        <tr><td class="ipa">/n/</td><td class="word">no /n@U/</td><td>舌尖抵龈，鼻腔</td></tr>
+        <tr><td class="ipa">/N/</td><td class="word">sing /sIN/</td><td>舌根抵腭，鼻腔</td></tr>
+      </table>
+      <h3>其他</h3>
+      <table>
+        <tr><th>类型</th><th>IPA</th><th>单词</th><th>要点</th></tr>
+        <tr><td>边音</td><td class="ipa">/l/</td><td class="word">let /let/</td><td>气流从舌边流</td></tr>
+        <tr><td>半元音</td><td class="ipa">/w/</td><td class="word">we /wi:/</td><td>双唇圆滑向元音</td></tr>
+        <tr><td>半元音</td><td class="ipa">/j/</td><td class="word">yes /jes/</td><td>舌前抬向硬腭</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="mistakes" style="display:none">
+    <div class="section">
+      <h2>中国人学习英语音标的常见错误</h2>
+    </div>
+    <div class="section">
+      <h2>/T/ vs /D/ (Think & This)</h2>
+      <div class="card err">
+        <div class="icon bad">X</div>
+        <div class="content">
+          <div class="title">错误：用 /s/ 或 /z/ 替代</div>
+          <div class="desc">
+            <span class="word">think /TINk/</span> &rarr; /sINk/ ❌
+            <span class="word">this /DIs/</span> &rarr; /zIs/ ❌
+          </div>
+        </div>
+      </div>
+      <div class="card ok">
+        <div class="icon good">O</div>
+        <div class="content">
+          <div class="title">正确：舌尖轻轻夹在上下齿之间</div>
+          <div class="desc">
+            <span class="word">think /TINk/</span> &rarr; 舌尖夹齿间送气 ✓
+            <span class="word">this /DIs/</span> &rarr; 舌尖夹齿间振动 ✓
+          </div>
+        </div>
+      </div>
+      <p><strong>练习：</strong><span class="word">think, three, thank, this, that, the, brother, mother</span></p>
+    </div>
+    <div class="section">
+      <h2>/r/ vs /l/ (Red vs Led)</h2>
+      <div class="card err">
+        <div class="icon bad">X</div>
+        <div class="content">
+          <div class="title">错误：舌头触碰上颚</div>
+          <div class="desc">
+            <span class="word">red /red/</span> &rarr; /led/ ❌
+            <span class="word">rabbit</span> &rarr; /laebIt/ ❌
+          </div>
+        </div>
+      </div>
+      <div class="card ok">
+        <div class="icon good">O</div>
+        <div class="content">
+          <div class="title">正确：舌尖卷起但不接触上颚，嘴唇微圆</div>
+          <div class="desc">
+            <span class="word">red /red/</span> &rarr; 舌尖卷后，声音从口腔前部出 ✓<br>
+            关键：/r/ 嘴唇更圆，舌头位置更靠后
+          </div>
+        </div>
+      </div>
+      <p><strong>练习：</strong><span class="word">red, rabbit, rain, read, rice, track, drink, drive</span></p>
+    </div>
+    <div class="section">
+      <h2>/v/ vs /w/ (Very vs Wery)</h2>
+      <div class="card err">
+        <div class="icon bad">X</div>
+        <div class="content">
+          <div class="title">错误：用 /w/ 替代 /v/</div>
+          <div class="desc">
+            <span class="word">very /'verI/</span> &rarr; /'werI/ ❌
+            <span class="word">vine /vaIn/</span> &rarr; /waIn/ ❌
+          </div>
+        </div>
+      </div>
+      <div class="card ok">
+        <div class="icon good">O</div>
+        <div class="content">
+          <div class="title">正确：上齿轻轻咬住下唇内侧</div>
+          <div class="desc">
+            <span class="word">very /'verI/</span> &rarr; 上齿咬下唇内侧，声带振动 ✓<br>
+            关键：/v/ 有咬唇动作，/w/ 没有
+          </div>
+        </div>
+      </div>
+      <p><strong>练习：</strong><span class="word">very, view, vine, love, have, give</span></p>
+    </div>
+    <div class="section">
+      <h2>/N/ vs /n/+/g/ (Sing vs Sin-gee)</h2>
+      <div class="card err">
+        <div class="icon bad">X</div>
+        <div class="content">
+          <div class="title">错误：拆成 /n/ + /g/</div>
+          <div class="desc">
+            <span class="word">sing /sIN/</span> &rarr; /sIn-g/ ❌
+            <span class="word">ring /rIN/</span> &rarr; /rIn-g/ ❌
+          </div>
+        </div>
+      </div>
+      <div class="card ok">
+        <div class="icon good">O</div>
+        <div class="content">
+          <div class="title">正确：舌根抵住软腭，气流从鼻腔出</div>
+          <div class="desc">
+            <span class="word">sing /sIN/</span> &rarr; 舌根抵软腭，鼻腔出气 ✓<br>
+            关键：是一个音，不是两个音的简单拼合
+          </div>
+        </div>
+      </div>
+      <p><strong>练习：</strong><span class="word">sing, ring, think, bank, long, young</span></p>
+    </div>
+    <div class="section">
+      <h2>长短元音区分</h2>
+      <p>英语有长短元音区分，中文没有这个概念，需要专门练习。</p>
+      <table>
+        <tr><th>对比</th><th>短</th><th>长</th><th>区分解密</th></tr>
+        <tr>
+          <td>/I/ vs /i:/</td>
+          <td class="word">ship /SIp/</td>
+          <td class="word">sheep /Si:p/</td>
+          <td>/I/ 更短更放松，嘴巴不需要拉很开</td>
+        </tr>
+        <tr>
+          <td>/U/ vs /u:/</td>
+          <td class="word">pull /pUl/</td>
+          <td class="word">pool /pu:l/</td>
+          <td>/U/ 嘴唇不太圆，声音较短</td>
+        </tr>
+        <tr>
+          <td>/o/ vs /o:/</td>
+          <td class="word">hot /hot/</td>
+          <td class="word">caught /ko:t/</td>
+          <td>/o/ 嘴巴更大更开</td>
+        </tr>
+        <tr>
+          <td>/ae/ vs /e/</td>
+          <td class="word">bad /baed/</td>
+          <td class="word">bed /bed/</td>
+          <td>/ae/ 嘴巴张大，舌头放平</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const id = tab.dataset.tab;
+      document.querySelectorAll('[id]').forEach(el => {
+        if (el.classList.contains('tab-content') || ['overview','vowels','consonants','mistakes'].includes(el.id)) {
+          el.style.display = el.id === id ? '' : 'none';
+        }
+      });
+    });
+  });
+  document.querySelectorAll('.clickable').forEach(row => {
+    row.addEventListener('click', () => row.classList.toggle('selected'));
+  });
+</script>
+</body>
+</html>
